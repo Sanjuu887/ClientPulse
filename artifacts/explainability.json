@@ -1,0 +1,7437 @@
+{
+  "method": "SHAP TreeExplainer (XGBClassifier)",
+  "shap_available": true,
+  "sample_size": 350,
+  "base_value": -1.0276,
+  "global_importance": [
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "importance": 0.8025,
+      "mean_impact_churn": 0.4596,
+      "mean_impact_retained": -0.3927
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "importance": 0.3356,
+      "mean_impact_churn": 0.1974,
+      "mean_impact_retained": -0.1995
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "importance": 0.2417,
+      "mean_impact_churn": 0.0786,
+      "mean_impact_retained": -0.086
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "importance": 0.2314,
+      "mean_impact_churn": 0.0989,
+      "mean_impact_retained": -0.0865
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "importance": 0.2094,
+      "mean_impact_churn": 0.0313,
+      "mean_impact_retained": -0.0714
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "importance": 0.1695,
+      "mean_impact_churn": 0.0672,
+      "mean_impact_retained": -0.0678
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "importance": 0.1674,
+      "mean_impact_churn": 0.0583,
+      "mean_impact_retained": -0.0381
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "importance": 0.1351,
+      "mean_impact_churn": 0.0462,
+      "mean_impact_retained": -0.0848
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "importance": 0.1259,
+      "mean_impact_churn": 0.0228,
+      "mean_impact_retained": -0.0385
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "importance": 0.0966,
+      "mean_impact_churn": 0.0101,
+      "mean_impact_retained": -0.0041
+    },
+    {
+      "feature": "OnlineBackup",
+      "label": "Online Backup",
+      "importance": 0.065,
+      "mean_impact_churn": 0.0119,
+      "mean_impact_retained": -0.0174
+    },
+    {
+      "feature": "StreamingMovies",
+      "label": "Streaming Movies",
+      "importance": 0.0606,
+      "mean_impact_churn": 0.0037,
+      "mean_impact_retained": -0.0153
+    },
+    {
+      "feature": "StreamingTV",
+      "label": "Streaming TV",
+      "importance": 0.0387,
+      "mean_impact_churn": -0.0073,
+      "mean_impact_retained": -0.0079
+    },
+    {
+      "feature": "Dependents",
+      "label": "Dependents",
+      "importance": 0.0356,
+      "mean_impact_churn": 0.0051,
+      "mean_impact_retained": -0.0125
+    },
+    {
+      "feature": "SeniorCitizen",
+      "label": "Senior Citizen",
+      "importance": 0.0282,
+      "mean_impact_churn": 0.0056,
+      "mean_impact_retained": -0.0068
+    },
+    {
+      "feature": "PhoneService",
+      "label": "Phone Service",
+      "importance": 0.0177,
+      "mean_impact_churn": -0.0048,
+      "mean_impact_retained": -0.0045
+    },
+    {
+      "feature": "gender",
+      "label": "Gender",
+      "importance": 0.0167,
+      "mean_impact_churn": -0.001,
+      "mean_impact_retained": 0.0009
+    },
+    {
+      "feature": "Partner",
+      "label": "Partner",
+      "importance": 0.004,
+      "mean_impact_churn": 0.0008,
+      "mean_impact_retained": -0.0009
+    },
+    {
+      "feature": "DeviceProtection",
+      "label": "Device Protection",
+      "importance": 0.0029,
+      "mean_impact_churn": -0.0001,
+      "mean_impact_retained": -0.0004
+    }
+  ],
+  "encoded_feature_names": [
+    "num__SeniorCitizen",
+    "num__tenure",
+    "num__MonthlyCharges",
+    "num__TotalCharges",
+    "cat__gender_Female",
+    "cat__gender_Male",
+    "cat__Partner_No",
+    "cat__Partner_Yes",
+    "cat__Dependents_No",
+    "cat__Dependents_Yes",
+    "cat__PhoneService_No",
+    "cat__PhoneService_Yes",
+    "cat__MultipleLines_No",
+    "cat__MultipleLines_No phone service",
+    "cat__MultipleLines_Yes",
+    "cat__InternetService_DSL",
+    "cat__InternetService_Fiber optic",
+    "cat__InternetService_No",
+    "cat__OnlineSecurity_No",
+    "cat__OnlineSecurity_No internet service",
+    "cat__OnlineSecurity_Yes",
+    "cat__OnlineBackup_No",
+    "cat__OnlineBackup_No internet service",
+    "cat__OnlineBackup_Yes",
+    "cat__DeviceProtection_No",
+    "cat__DeviceProtection_No internet service",
+    "cat__DeviceProtection_Yes",
+    "cat__TechSupport_No",
+    "cat__TechSupport_No internet service",
+    "cat__TechSupport_Yes",
+    "cat__StreamingTV_No",
+    "cat__StreamingTV_No internet service",
+    "cat__StreamingTV_Yes",
+    "cat__StreamingMovies_No",
+    "cat__StreamingMovies_No internet service",
+    "cat__StreamingMovies_Yes",
+    "cat__Contract_Month-to-month",
+    "cat__Contract_One year",
+    "cat__Contract_Two year",
+    "cat__PaperlessBilling_No",
+    "cat__PaperlessBilling_Yes",
+    "cat__PaymentMethod_Bank transfer (automatic)",
+    "cat__PaymentMethod_Credit card (automatic)",
+    "cat__PaymentMethod_Electronic check",
+    "cat__PaymentMethod_Mailed check"
+  ],
+  "background_means": [
+    0.279661,
+    -0.087317,
+    0.093291,
+    -0.029949,
+    0.506667,
+    0.493333,
+    0.546667,
+    0.453333,
+    0.72,
+    0.28,
+    0.133333,
+    0.866667,
+    0.46,
+    0.133333,
+    0.406667,
+    0.34,
+    0.5,
+    0.16,
+    0.546667,
+    0.16,
+    0.293333,
+    0.5,
+    0.16,
+    0.34,
+    0.433333,
+    0.16,
+    0.406667,
+    0.56,
+    0.16,
+    0.28,
+    0.446667,
+    0.16,
+    0.393333,
+    0.413333,
+    0.16,
+    0.426667,
+    0.613333,
+    0.206667,
+    0.18,
+    0.286667,
+    0.713333,
+    0.2,
+    0.246667,
+    0.353333,
+    0.2
+  ],
+  "summary_points": [
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.2502,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5267,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6691,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.2817,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5654,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5024,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.407,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.4238,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.4784,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.4441,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.2608,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.5821,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.4389,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6795,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6057,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.3621,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.4626,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6541,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5974,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.4331,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5112,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6456,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.4725,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.6669,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.4991,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6195,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.4504,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6763,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5577,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.547,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5401,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.8041,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.7945,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.641,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5103,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.639,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5382,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5775,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.7441,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5717,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5305,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.383,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.4009,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5552,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.5955,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5123,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5748,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.4598,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.6941,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.4738,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.5463,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6139,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6457,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.7212,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5369,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5065,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.566,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.4434,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5686,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.423,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5305,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.7588,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.547,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.7065,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6549,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6109,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.444,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.6496,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5948,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6532,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.5986,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6224,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -1.5157,
+      "normalized_value": 0.0,
+      "raw_value": "Two year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.5895,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.4855,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6866,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.4556,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.7059,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": -0.6079,
+      "normalized_value": 0.0,
+      "raw_value": "One year",
+      "actual_churn": 0
+    },
+    {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "rank": 0,
+      "shap_value": 0.6846,
+      "normalized_value": 1.0,
+      "raw_value": "Month-to-month",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2023,
+      "normalized_value": 0.817,
+      "raw_value": "59",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.0306,
+      "normalized_value": 0.155,
+      "raw_value": "12",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.3234,
+      "normalized_value": 0.042,
+      "raw_value": "4",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2369,
+      "normalized_value": 0.93,
+      "raw_value": "67",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.1551,
+      "normalized_value": 0.113,
+      "raw_value": "9",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.0378,
+      "normalized_value": 0.169,
+      "raw_value": "13",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2565,
+      "normalized_value": 0.831,
+      "raw_value": "60",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.0527,
+      "normalized_value": 0.254,
+      "raw_value": "19",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.0357,
+      "normalized_value": 0.141,
+      "raw_value": "11",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.0957,
+      "normalized_value": 0.254,
+      "raw_value": "19",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2469,
+      "normalized_value": 0.944,
+      "raw_value": "68",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1604,
+      "normalized_value": 0.451,
+      "raw_value": "33",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2226,
+      "normalized_value": 0.662,
+      "raw_value": "48",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.3788,
+      "normalized_value": 0.014,
+      "raw_value": "2",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.208,
+      "normalized_value": 0.127,
+      "raw_value": "10",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.3746,
+      "normalized_value": 0.887,
+      "raw_value": "64",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.0132,
+      "normalized_value": 0.239,
+      "raw_value": "18",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.3816,
+      "normalized_value": 0.028,
+      "raw_value": "3",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.3495,
+      "normalized_value": 0.014,
+      "raw_value": "2",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.22,
+      "normalized_value": 0.62,
+      "raw_value": "45",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.1821,
+      "normalized_value": 0.085,
+      "raw_value": "7",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.7931,
+      "normalized_value": 0.0,
+      "raw_value": "1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1755,
+      "normalized_value": 0.704,
+      "raw_value": "51",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.3486,
+      "normalized_value": 0.775,
+      "raw_value": "56",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.0702,
+      "normalized_value": 0.155,
+      "raw_value": "12",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2549,
+      "normalized_value": 0.324,
+      "raw_value": "24",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.3626,
+      "normalized_value": 0.366,
+      "raw_value": "27",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.8561,
+      "normalized_value": 0.0,
+      "raw_value": "1",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1281,
+      "normalized_value": 0.225,
+      "raw_value": "17",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.4086,
+      "normalized_value": 0.493,
+      "raw_value": "36",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.4096,
+      "normalized_value": 0.746,
+      "raw_value": "54",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1404,
+      "normalized_value": 0.352,
+      "raw_value": "26",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.054,
+      "normalized_value": 0.141,
+      "raw_value": "11",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.2198,
+      "normalized_value": 0.113,
+      "raw_value": "9",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1462,
+      "normalized_value": 0.239,
+      "raw_value": "18",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1158,
+      "normalized_value": 0.197,
+      "raw_value": "15",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2567,
+      "normalized_value": 0.324,
+      "raw_value": "24",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2327,
+      "normalized_value": 0.352,
+      "raw_value": "26",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2858,
+      "normalized_value": 0.676,
+      "raw_value": "49",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1393,
+      "normalized_value": 0.239,
+      "raw_value": "18",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.7355,
+      "normalized_value": 0.831,
+      "raw_value": "60",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.225,
+      "normalized_value": 0.718,
+      "raw_value": "52",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2817,
+      "normalized_value": 0.958,
+      "raw_value": "69",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.4733,
+      "normalized_value": 0.718,
+      "raw_value": "52",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.8809,
+      "normalized_value": 1.0,
+      "raw_value": "72",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1287,
+      "normalized_value": 0.254,
+      "raw_value": "19",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.3557,
+      "normalized_value": 0.028,
+      "raw_value": "3",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.3706,
+      "normalized_value": 0.732,
+      "raw_value": "53",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1185,
+      "normalized_value": 0.324,
+      "raw_value": "24",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.5931,
+      "normalized_value": 0.972,
+      "raw_value": "70",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.4372,
+      "normalized_value": 0.831,
+      "raw_value": "60",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.142,
+      "normalized_value": 0.254,
+      "raw_value": "19",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.8114,
+      "normalized_value": 0.0,
+      "raw_value": "1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.799,
+      "normalized_value": 0.0,
+      "raw_value": "1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.444,
+      "normalized_value": 0.634,
+      "raw_value": "46",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2296,
+      "normalized_value": 0.254,
+      "raw_value": "19",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.2309,
+      "normalized_value": 0.042,
+      "raw_value": "4",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.4001,
+      "normalized_value": 0.423,
+      "raw_value": "31",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.1113,
+      "normalized_value": 0.085,
+      "raw_value": "7",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2449,
+      "normalized_value": 0.958,
+      "raw_value": "69",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.3188,
+      "normalized_value": 0.592,
+      "raw_value": "43",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2862,
+      "normalized_value": 0.676,
+      "raw_value": "49",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1581,
+      "normalized_value": 0.718,
+      "raw_value": "52",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.3882,
+      "normalized_value": 0.042,
+      "raw_value": "4",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.3297,
+      "normalized_value": 0.014,
+      "raw_value": "2",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.0341,
+      "normalized_value": 0.183,
+      "raw_value": "14",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.6445,
+      "normalized_value": 0.986,
+      "raw_value": "71",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2059,
+      "normalized_value": 0.479,
+      "raw_value": "35",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.4077,
+      "normalized_value": 0.437,
+      "raw_value": "32",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.7908,
+      "normalized_value": 0.0,
+      "raw_value": "1",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.1831,
+      "normalized_value": 0.648,
+      "raw_value": "47",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.0852,
+      "normalized_value": 0.268,
+      "raw_value": "20",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.9158,
+      "normalized_value": 1.0,
+      "raw_value": "72",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.0643,
+      "normalized_value": 0.197,
+      "raw_value": "15",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.2676,
+      "normalized_value": 0.324,
+      "raw_value": "24",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.2557,
+      "normalized_value": 0.099,
+      "raw_value": "8",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.3076,
+      "normalized_value": 0.352,
+      "raw_value": "26",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.3868,
+      "normalized_value": 0.028,
+      "raw_value": "3",
+      "actual_churn": 1
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": -0.281,
+      "normalized_value": 0.775,
+      "raw_value": "56",
+      "actual_churn": 0
+    },
+    {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "rank": 1,
+      "shap_value": 0.3852,
+      "normalized_value": 0.042,
+      "raw_value": "4",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2156,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3779,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2455,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1601,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3202,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3634,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1849,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2052,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.204,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1972,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1833,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1538,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2203,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2075,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.3014,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.178,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1946,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.231,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3158,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2171,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.4452,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3039,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1986,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1793,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.4402,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2789,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.4148,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3193,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2642,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.236,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2424,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1712,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1975,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2871,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3039,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2544,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3696,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2717,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2111,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2486,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1685,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.183,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1897,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.235,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1555,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3382,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2875,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2994,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2032,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2128,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1844,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2568,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2987,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2665,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2379,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3423,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2649,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3662,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3655,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1624,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3002,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1674,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1808,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2526,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1962,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2583,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1544,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1789,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2691,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.2992,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.185,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2318,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.1641,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2437,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3334,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2984,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": -0.3745,
+      "normalized_value": 0.0,
+      "raw_value": "DSL",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2401,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.1825,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 0
+    },
+    {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "rank": 2,
+      "shap_value": 0.2609,
+      "normalized_value": 1.0,
+      "raw_value": "Fiber optic",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1684,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.3404,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2302,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1877,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2133,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1525,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2737,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2669,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.3251,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2868,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1642,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2012,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2886,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2101,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1543,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.193,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2893,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2303,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.3946,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.297,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1914,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2878,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1553,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2492,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1571,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1822,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1413,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2721,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1262,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1951,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1668,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.201,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2605,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2174,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1894,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.3238,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2385,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1424,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.3162,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1626,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.3236,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2711,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2696,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.266,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2527,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1958,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2603,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2007,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.3407,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.3431,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2061,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2695,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2878,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2193,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1721,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.3238,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2841,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1748,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2574,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1841,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1799,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1882,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1591,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.244,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2079,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2051,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2094,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2084,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1941,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2813,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.1489,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2952,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2576,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2642,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1495,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2231,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.1781,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.218,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": -0.2543,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "rank": 3,
+      "shap_value": 0.2493,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.586,
+      "normalized_value": 0.942,
+      "raw_value": "111.1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2814,
+      "normalized_value": 0.012,
+      "raw_value": "20.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.0224,
+      "normalized_value": 0.628,
+      "raw_value": "80.35",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.5511,
+      "normalized_value": 0.88,
+      "raw_value": "105.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2345,
+      "normalized_value": 0.062,
+      "raw_value": "24.95",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.0694,
+      "normalized_value": 0.27,
+      "raw_value": "45.3",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2556,
+      "normalized_value": 0.01,
+      "raw_value": "19.85",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.3284,
+      "normalized_value": 0.02,
+      "raw_value": "20.85",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.3639,
+      "normalized_value": 0.016,
+      "raw_value": "20.4",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.298,
+      "normalized_value": 0.008,
+      "raw_value": "19.65",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.6097,
+      "normalized_value": 0.933,
+      "raw_value": "110.25",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.1213,
+      "normalized_value": 0.763,
+      "raw_value": "93.55",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.3055,
+      "normalized_value": 0.048,
+      "raw_value": "23.55",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.122,
+      "normalized_value": 0.57,
+      "raw_value": "74.7",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.2477,
+      "normalized_value": 0.776,
+      "raw_value": "94.9",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.5173,
+      "normalized_value": 0.884,
+      "raw_value": "105.4",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2853,
+      "normalized_value": 0.059,
+      "raw_value": "24.65",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.13,
+      "normalized_value": 0.721,
+      "raw_value": "89.45",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2407,
+      "normalized_value": 0.008,
+      "raw_value": "19.6",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2804,
+      "normalized_value": 0.059,
+      "raw_value": "24.65",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1965,
+      "normalized_value": 0.415,
+      "raw_value": "59.5",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2654,
+      "normalized_value": 0.015,
+      "raw_value": "20.3",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.5449,
+      "normalized_value": 0.931,
+      "raw_value": "110.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.3212,
+      "normalized_value": 0.808,
+      "raw_value": "98.0",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1692,
+      "normalized_value": 0.403,
+      "raw_value": "58.35",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.0328,
+      "normalized_value": 0.716,
+      "raw_value": "88.95",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1244,
+      "normalized_value": 0.316,
+      "raw_value": "49.85",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1777,
+      "normalized_value": 0.014,
+      "raw_value": "20.2",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.3911,
+      "normalized_value": 0.833,
+      "raw_value": "100.45",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.0158,
+      "normalized_value": 0.678,
+      "raw_value": "85.25",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.0036,
+      "normalized_value": 0.72,
+      "raw_value": "89.4",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1845,
+      "normalized_value": 0.169,
+      "raw_value": "35.4",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1539,
+      "normalized_value": 0.232,
+      "raw_value": "41.6",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.0195,
+      "normalized_value": 0.622,
+      "raw_value": "79.75",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1946,
+      "normalized_value": 0.411,
+      "raw_value": "59.1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.0222,
+      "normalized_value": 0.669,
+      "raw_value": "84.35",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1856,
+      "normalized_value": 0.376,
+      "raw_value": "55.65",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.403,
+      "normalized_value": 0.812,
+      "raw_value": "98.35",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.3795,
+      "normalized_value": 0.019,
+      "raw_value": "20.7",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.0879,
+      "normalized_value": 0.606,
+      "raw_value": "78.2",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.0852,
+      "normalized_value": 0.634,
+      "raw_value": "80.95",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1374,
+      "normalized_value": 0.32,
+      "raw_value": "50.2",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2933,
+      "normalized_value": 0.011,
+      "raw_value": "19.9",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.013,
+      "normalized_value": 0.666,
+      "raw_value": "84.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.3912,
+      "normalized_value": 1.0,
+      "raw_value": "116.8",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1661,
+      "normalized_value": 0.426,
+      "raw_value": "60.6",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1849,
+      "normalized_value": 0.466,
+      "raw_value": "64.5",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.0209,
+      "normalized_value": 0.682,
+      "raw_value": "85.7",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.3407,
+      "normalized_value": 0.02,
+      "raw_value": "20.8",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.4053,
+      "normalized_value": 0.89,
+      "raw_value": "106.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1569,
+      "normalized_value": 0.524,
+      "raw_value": "70.15",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.0166,
+      "normalized_value": 0.714,
+      "raw_value": "88.8",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1405,
+      "normalized_value": 0.012,
+      "raw_value": "20.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.1684,
+      "normalized_value": 0.675,
+      "raw_value": "85.0",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.3345,
+      "normalized_value": 0.817,
+      "raw_value": "98.85",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2785,
+      "normalized_value": 0.018,
+      "raw_value": "20.6",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1312,
+      "normalized_value": 0.371,
+      "raw_value": "55.2",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1611,
+      "normalized_value": 0.372,
+      "raw_value": "55.25",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1754,
+      "normalized_value": 0.321,
+      "raw_value": "50.3",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1366,
+      "normalized_value": 0.631,
+      "raw_value": "80.65",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1484,
+      "normalized_value": 0.155,
+      "raw_value": "34.0",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.0911,
+      "normalized_value": 0.764,
+      "raw_value": "93.65",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2157,
+      "normalized_value": 0.46,
+      "raw_value": "63.9",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.1087,
+      "normalized_value": 0.718,
+      "raw_value": "89.2",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1522,
+      "normalized_value": 0.526,
+      "raw_value": "70.35",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.0179,
+      "normalized_value": 0.698,
+      "raw_value": "87.25",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1047,
+      "normalized_value": 0.698,
+      "raw_value": "87.25",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1865,
+      "normalized_value": 0.369,
+      "raw_value": "54.95",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.025,
+      "normalized_value": 0.628,
+      "raw_value": "80.35",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.2056,
+      "normalized_value": 0.022,
+      "raw_value": "21.0",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.5918,
+      "normalized_value": 0.866,
+      "raw_value": "103.7",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.0866,
+      "normalized_value": 0.616,
+      "raw_value": "79.15",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.102,
+      "normalized_value": 0.738,
+      "raw_value": "91.15",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.0114,
+      "normalized_value": 0.688,
+      "raw_value": "86.2",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1396,
+      "normalized_value": 0.105,
+      "raw_value": "29.1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1305,
+      "normalized_value": 0.576,
+      "raw_value": "75.25",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1647,
+      "normalized_value": 0.482,
+      "raw_value": "66.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": -0.1592,
+      "normalized_value": 0.567,
+      "raw_value": "74.4",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.3849,
+      "normalized_value": 0.834,
+      "raw_value": "100.55",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "rank": 4,
+      "shap_value": 0.0732,
+      "normalized_value": 0.671,
+      "raw_value": "84.6",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2298,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1825,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1247,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.15,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1564,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1336,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1522,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1958,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1641,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1597,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.0869,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2234,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1938,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1423,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1166,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1944,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2096,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1116,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.3131,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2141,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1895,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2247,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1669,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1179,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1127,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1446,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.115,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.221,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1373,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1483,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1238,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.0982,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1274,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1116,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1325,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1112,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1267,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1339,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1712,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2215,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.154,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2237,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1848,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2163,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1317,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2532,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2531,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2328,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1405,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1819,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2657,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1654,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1694,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1374,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2257,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1337,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2692,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1119,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1743,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1889,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.139,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1833,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1194,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1223,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1252,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1986,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1818,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1437,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2783,
+      "normalized_value": 0.0,
+      "raw_value": "No internet service",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.1786,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1353,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2184,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.0991,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1372,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1223,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": -0.2537,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1109,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1242,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "rank": 5,
+      "shap_value": 0.1166,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1344,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1283,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1565,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1473,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2744,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2266,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.0983,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.114,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1591,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1641,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1141,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1536,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1522,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1451,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.153,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1276,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1268,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1215,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1548,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.0978,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1802,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.0988,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.0711,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2225,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.19,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.2105,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.159,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1341,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.2023,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1868,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1765,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1245,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.3069,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1825,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1613,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1883,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.2063,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2278,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.0885,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1948,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2383,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1569,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.0916,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1564,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1523,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2311,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1224,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.22,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1149,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1517,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1339,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1824,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.0988,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1375,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2214,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1823,
+      "normalized_value": 0.0,
+      "raw_value": "Mailed check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1689,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2364,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1586,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.0911,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1478,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2701,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1414,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1455,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1471,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2318,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1246,
+      "normalized_value": 0.0,
+      "raw_value": "Credit card (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1402,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.2043,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1345,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1506,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2518,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.151,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1972,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2588,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2288,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2712,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": -0.1294,
+      "normalized_value": 0.0,
+      "raw_value": "Bank transfer (automatic)",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.2011,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "rank": 6,
+      "shap_value": 0.1442,
+      "normalized_value": 1.0,
+      "raw_value": "Electronic check",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0704,
+      "normalized_value": 0.775,
+      "raw_value": "6555.2",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0184,
+      "normalized_value": 0.029,
+      "raw_value": "265.45",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.057,
+      "normalized_value": 0.034,
+      "raw_value": "307.4",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0529,
+      "normalized_value": 0.848,
+      "raw_value": "7171.7",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.072,
+      "normalized_value": 0.02,
+      "raw_value": "190.25",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0181,
+      "normalized_value": 0.06,
+      "raw_value": "528.45",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0379,
+      "normalized_value": 0.131,
+      "raw_value": "1128.1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.073,
+      "normalized_value": 0.053,
+      "raw_value": "467.5",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0498,
+      "normalized_value": 0.025,
+      "raw_value": "231.45",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0377,
+      "normalized_value": 0.04,
+      "raw_value": "358.15",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0877,
+      "normalized_value": 0.86,
+      "raw_value": "7279.35",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1111,
+      "normalized_value": 0.36,
+      "raw_value": "3055.5",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0707,
+      "normalized_value": 0.137,
+      "raw_value": "1173.35",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0905,
+      "normalized_value": 0.017,
+      "raw_value": "165.4",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.1748,
+      "normalized_value": 0.122,
+      "raw_value": "1048.85",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.167,
+      "normalized_value": 0.803,
+      "raw_value": "6794.75",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0341,
+      "normalized_value": 0.054,
+      "raw_value": "471.35",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0419,
+      "normalized_value": 0.026,
+      "raw_value": "240.45",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.1223,
+      "normalized_value": 0.002,
+      "raw_value": "35.85",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0342,
+      "normalized_value": 0.133,
+      "raw_value": "1138.8",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0101,
+      "normalized_value": 0.047,
+      "raw_value": "415.95",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.2853,
+      "normalized_value": 0.0,
+      "raw_value": "20.3",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0582,
+      "normalized_value": 0.672,
+      "raw_value": "5686.4",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1128,
+      "normalized_value": 0.622,
+      "raw_value": "5270.6",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0252,
+      "normalized_value": 0.085,
+      "raw_value": "740.55",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1889,
+      "normalized_value": 0.243,
+      "raw_value": "2072.75",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1774,
+      "normalized_value": 0.156,
+      "raw_value": "1336.15",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.354,
+      "normalized_value": 0.0,
+      "raw_value": "20.2",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2275,
+      "normalized_value": 0.19,
+      "raw_value": "1622.45",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1905,
+      "normalized_value": 0.369,
+      "raw_value": "3132.75",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2286,
+      "normalized_value": 0.575,
+      "raw_value": "4869.5",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.019,
+      "normalized_value": 0.114,
+      "raw_value": "978.6",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0034,
+      "normalized_value": 0.053,
+      "raw_value": "470.6",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0171,
+      "normalized_value": 0.089,
+      "raw_value": "769.1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.032,
+      "normalized_value": 0.118,
+      "raw_value": "1011.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.085,
+      "normalized_value": 0.152,
+      "raw_value": "1302.65",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1561,
+      "normalized_value": 0.164,
+      "raw_value": "1400.55",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0598,
+      "normalized_value": 0.296,
+      "raw_value": "2515.3",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0485,
+      "normalized_value": 0.12,
+      "raw_value": "1032.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0778,
+      "normalized_value": 0.172,
+      "raw_value": "1468.75",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2086,
+      "normalized_value": 0.574,
+      "raw_value": "4859.1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1042,
+      "normalized_value": 0.3,
+      "raw_value": "2554.0",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2515,
+      "normalized_value": 0.158,
+      "raw_value": "1356.7",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2678,
+      "normalized_value": 0.511,
+      "raw_value": "4326.8",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1524,
+      "normalized_value": 1.0,
+      "raw_value": "8456.75",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1276,
+      "normalized_value": 0.152,
+      "raw_value": "1297.8",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0775,
+      "normalized_value": 0.019,
+      "raw_value": "177.4",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1357,
+      "normalized_value": 0.545,
+      "raw_value": "4616.1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0457,
+      "normalized_value": 0.053,
+      "raw_value": "469.65",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2414,
+      "normalized_value": 0.893,
+      "raw_value": "7554.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2032,
+      "normalized_value": 0.498,
+      "raw_value": "4224.7",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1635,
+      "normalized_value": 0.196,
+      "raw_value": "1672.35",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.4508,
+      "normalized_value": 0.0,
+      "raw_value": "20.05",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.266,
+      "normalized_value": 0.008,
+      "raw_value": "85.0",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1935,
+      "normalized_value": 0.539,
+      "raw_value": "4564.9",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0045,
+      "normalized_value": 0.047,
+      "raw_value": "414.95",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0504,
+      "normalized_value": 0.024,
+      "raw_value": "220.65",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2628,
+      "normalized_value": 0.201,
+      "raw_value": "1715.65",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0107,
+      "normalized_value": 0.04,
+      "raw_value": "355.1",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0762,
+      "normalized_value": 0.655,
+      "raw_value": "5542.55",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1705,
+      "normalized_value": 0.176,
+      "raw_value": "1505.35",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1355,
+      "normalized_value": 0.533,
+      "raw_value": "4520.15",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1944,
+      "normalized_value": 0.393,
+      "raw_value": "3334.95",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0746,
+      "normalized_value": 0.039,
+      "raw_value": "346.2",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.089,
+      "normalized_value": 0.014,
+      "raw_value": "139.25",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1176,
+      "normalized_value": 0.147,
+      "raw_value": "1258.6",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1346,
+      "normalized_value": 0.748,
+      "raw_value": "6328.7",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2255,
+      "normalized_value": 0.225,
+      "raw_value": "1916.0",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0918,
+      "normalized_value": 0.305,
+      "raw_value": "2596.15",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.3195,
+      "normalized_value": 0.0,
+      "raw_value": "21.0",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1303,
+      "normalized_value": 0.558,
+      "raw_value": "4730.6",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0739,
+      "normalized_value": 0.178,
+      "raw_value": "1520.9",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2074,
+      "normalized_value": 0.784,
+      "raw_value": "6637.9",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.1159,
+      "normalized_value": 0.148,
+      "raw_value": "1270.2",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0538,
+      "normalized_value": 0.079,
+      "raw_value": "688.0",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.03,
+      "normalized_value": 0.066,
+      "raw_value": "576.7",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.2563,
+      "normalized_value": 0.194,
+      "raw_value": "1652.4",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.1189,
+      "normalized_value": 0.023,
+      "raw_value": "215.8",
+      "actual_churn": 1
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": -0.0902,
+      "normalized_value": 0.651,
+      "raw_value": "5514.95",
+      "actual_churn": 0
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "rank": 7,
+      "shap_value": 0.0635,
+      "normalized_value": 0.04,
+      "raw_value": "360.1",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0509,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1538,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0981,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0516,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0907,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.2496,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1305,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1345,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1369,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1401,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1639,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0673,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1351,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.108,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1092,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0729,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0608,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1123,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1025,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0605,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0785,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1867,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1051,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.095,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0749,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1097,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.2127,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1154,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1116,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0927,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.2158,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1702,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.098,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1035,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0519,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0975,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0921,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1307,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.2414,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0577,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1083,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1339,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0411,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0591,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0971,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0815,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1191,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0565,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0663,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0543,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0885,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1943,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1097,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0998,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1579,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.2531,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0787,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0855,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1373,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.128,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0814,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.0953,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1121,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.26,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1196,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.1206,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0555,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1226,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.121,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0572,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0901,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0596,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.2382,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.2526,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1223,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0899,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": -0.3004,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.0959,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "rank": 8,
+      "shap_value": 0.1087,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0461,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.102,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1837,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0977,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1445,
+      "normalized_value": 0.0,
+      "raw_value": "No phone service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1033,
+      "normalized_value": 0.0,
+      "raw_value": "No phone service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0653,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0762,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0966,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0838,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0372,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1129,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0999,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1748,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1969,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0743,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0993,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1995,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1028,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0798,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1169,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0627,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.041,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0982,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1233,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1157,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0689,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0724,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1308,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1012,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0913,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0506,
+      "normalized_value": 0.0,
+      "raw_value": "No phone service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1084,
+      "normalized_value": 0.0,
+      "raw_value": "No phone service",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1888,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1204,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0935,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.084,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1533,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0935,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1187,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0997,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.046,
+      "normalized_value": 0.0,
+      "raw_value": "No phone service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0582,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1017,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0374,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1069,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0965,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0968,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0925,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.079,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0901,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0978,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0561,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1605,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1404,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0912,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.088,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1531,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1045,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0548,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.05,
+      "normalized_value": 0.0,
+      "raw_value": "No phone service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1267,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0429,
+      "normalized_value": 0.0,
+      "raw_value": "No phone service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1772,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1066,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1523,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0491,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.051,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1024,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.0775,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1123,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1163,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0636,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": -0.1042,
+      "normalized_value": 0.0,
+      "raw_value": "No",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.0954,
+      "normalized_value": 0.0,
+      "raw_value": "No phone service",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1651,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.123,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.107,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.099,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 0
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "rank": 9,
+      "shap_value": 0.1849,
+      "normalized_value": 1.0,
+      "raw_value": "Yes",
+      "actual_churn": 1
+    }
+  ]
+}

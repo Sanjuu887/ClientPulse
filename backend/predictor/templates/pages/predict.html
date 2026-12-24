@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="intro-strip">
+  <p class="intro-text">
+    Enter a customer's account, service, and billing details to estimate their likelihood of leaving.
+    You will receive a churn probability, risk tier, the key factors behind the score, and suggested retention actions for human review.
+  </p>
+</div>
+
+<div class="predict-layout">
+  <!-- Left Column: Validated Customer Input Form -->
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Customer Attributes</h3>
+        <p class="panel-subtitle">Matches all 19 features used by the trained ML preprocessing pipeline</p>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-ghost btn-sm" id="presetHighRisk">High-Risk Sample</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="presetLowRisk">Low-Risk Sample</button>
+      </div>
+    </div>
+    <form id="predictForm" class="panel-pad" novalidate>
+      <div class="form-grid">
+        <div class="form-section-title">Account Profile</div>
+        <div>
+          <label class="field-label" for="pCustomerID">Customer ID (optional)</label>
+          <input type="text" id="pCustomerID" class="form-control" placeholder="e.g. CUST-1042">
+          <span class="form-hint">Used only for history lookup; never passed to model.</span>
+        </div>
+        <div>
+          <label class="field-label" for="pTenure">Tenure (months)</label>
+          <input type="number" id="pTenure" class="form-control" min="0" max="120" value="6" required>
+        </div>
+
+        <div>
+          <label class="field-label" for="pGender">Gender</label>
+          <select id="pGender" class="form-control" required>
+            {% for opt in options.gender %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pSenior">Senior Citizen</label>
+          <select id="pSenior" class="form-control" required>
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pPartner">Partner</label>
+          <select id="pPartner" class="form-control" required>
+            {% for opt in options.Partner %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pDependents">Dependents</label>
+          <select id="pDependents" class="form-control" required>
+            {% for opt in options.Dependents %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="form-section-title">Services Subscribed</div>
+        <div>
+          <label class="field-label" for="pPhone">Phone Service</label>
+          <select id="pPhone" class="form-control" required>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pMultipleLines">Multiple Lines</label>
+          <select id="pMultipleLines" class="form-control" required>
+            {% for opt in options.MultipleLines %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pInternet">Internet Service</label>
+          <select id="pInternet" class="form-control" required>
+            <option value="Fiber optic">Fiber optic</option>
+            <option value="DSL">DSL</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pOnlineSecurity">Online Security</label>
+          <select id="pOnlineSecurity" class="form-control" required>
+            {% for opt in options.OnlineSecurity %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pOnlineBackup">Online Backup</label>
+          <select id="pOnlineBackup" class="form-control" required>
+            {% for opt in options.OnlineBackup %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pDeviceProtection">Device Protection</label>
+          <select id="pDeviceProtection" class="form-control" required>
+            {% for opt in options.DeviceProtection %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pTechSupport">Tech Support</label>
+          <select id="pTechSupport" class="form-control" required>
+            {% for opt in options.TechSupport %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pStreamingTV">Streaming TV</label>
+          <select id="pStreamingTV" class="form-control" required>
+            {% for opt in options.StreamingTV %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pStreamingMovies">Streaming Movies</label>
+          <select id="pStreamingMovies" class="form-control" required>
+            {% for opt in options.StreamingMovies %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="form-section-title">Contract &amp; Billing</div>
+        <div>
+          <label class="field-label" for="pContract">Contract Type</label>
+          <select id="pContract" class="form-control" required>
+            {% for opt in options.Contract %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pPaperless">Paperless Billing</label>
+          <select id="pPaperless" class="form-control" required>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label class="field-label" for="pPayment">Payment Method</label>
+          <select id="pPayment" class="form-control" required>
+            <option value="Electronic check">Electronic check</option>
+            <option value="Mailed check">Mailed check</option>
+            <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+            <option value="Credit card (automatic)">Credit card (automatic)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="pMonthly">Monthly Charges ($)</label>
+          <input type="number" step="0.05" min="0" max="10000" id="pMonthly" class="form-control" value="89.50" required>
+        </div>
+        <div>
+          <label class="field-label" for="pTotal">Total Charges ($)</label>
+          <input type="number" step="0.05" min="0" max="1000000" id="pTotal" class="form-control" value="537.00" required>
+          <span class="form-hint">Auto-updates helper when you change tenure/monthly charges.</span>
+        </div>
+      </div>
+
+      <div id="predictError" class="callout callout-danger" style="display:none;margin-top:16px;margin-bottom:0;"></div>
+
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button type="submit" id="predictSubmit" class="btn btn-primary" style="flex:1;">
+          Run Churn Prediction
+        </button>
+        <button type="reset" id="predictReset" class="btn btn-secondary">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Right Column: Prediction Output & Explanations -->
+  <div style="display:flex;flex-direction:column;gap:18px;">
+    <div class="panel" id="predictResultPanel">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Prediction Output</h3>
+          <p class="panel-subtitle" id="predictModelMeta">Submit customer attributes to compute churn probability</p>
+        </div>
+        <span id="resultRiskBadge"></span>
+      </div>
+
+      <div class="panel-pad" id="predictEmptyState">
+        <div class="empty-state" style="padding:36px 12px;">
+          <p style="margin:0 0 6px;color:var(--text-primary);font-weight:600;">Ready to score a customer profile</p>
+          <p style="margin:0;">Select a sample preset or fill in customer details on the left and click <strong>Run Churn Prediction</strong>.</p>
+        </div>
+      </div>
+
+      <div class="panel-pad" id="predictOutputBody" style="display:none;">
+        <div class="gauge-wrap">
+          <div style="width:220px;height:130px;position:relative;">
+            <canvas id="riskGaugeChart"></canvas>
+          </div>
+          <div class="gauge-score" id="resultProbValue">—</div>
+          <div class="kpi-foot" style="margin-top:4px;" id="resultPredClass">—</div>
+        </div>
+
+        <div class="callout callout-teal" style="margin-top:14px;" id="resultInterpretation"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+          <div class="kv-item">
+            <div class="kv-key">Model Threshold</div>
+            <div class="kv-val mono" id="resultThreshold">—</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">Prediction ID</div>
+            <div class="kv-val mono" id="resultPredId">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="predictExplainPanel" style="display:none;">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Contributing Factors (Local Explanation)</h3>
+          <p class="panel-subtitle" id="explainMethodLabel">—</p>
+        </div>
+      </div>
+      <div class="chart-container short"><canvas id="localShapChart"></canvas></div>
+      <div class="panel-pad" style="padding-top:0;">
+        <div id="factorBreakdownLists" class="grid-2" style="margin:0;gap:14px;"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="predictRetentionPanel" style="display:none;">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Suggested Retention Actions</h3>
+          <p class="panel-subtitle">Rule-based recommendations for human review</p>
+        </div>
+        <span id="retentionPriorityBadge"></span>
+      </div>
+      <div class="panel-pad">
+        <ul class="action-list" id="retentionActionsList"></ul>
+        <p class="form-hint" style="margin:12px 0 0;">Note: Predictions are probabilistic estimates and suggestions are not guaranteed outcomes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/predict.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="intro-strip">
+  <p class="intro-text">
+    Multiple machine learning models were tested across balanced data splits to find the most reliable predictor of customer churn.
+    The final model and its alert threshold were chosen using validation results — keeping the test set untouched for an honest final score.
+  </p>
+</div>
+
+<div class="kpi-grid" id="mlSummaryKpis">
+  <div class="kpi-card">
+    <div class="kpi-label">Selected Model</div>
+    <div class="kpi-value accent" style="font-size:21px;padding-top:4px;" id="mlSelectedName">—</div>
+    <div class="kpi-foot" id="mlVersionMeta">—</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Alert Threshold</div>
+    <div class="kpi-value gold" id="mlThreshold">—</div>
+    <div class="kpi-foot">Probability cutoff chosen on validation splits (not test set)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Test Recall / F1</div>
+    <div class="kpi-value" style="font-size:22px;padding-top:2px;" id="mlRecallF1">—</div>
+    <div class="kpi-foot" id="mlRecallDefaultFoot">Held-out test set (1,409 rows)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Test ROC-AUC / PR-AUC</div>
+    <div class="kpi-value success" style="font-size:22px;padding-top:2px;" id="mlAucs">—</div>
+    <div class="kpi-foot">Held-out test set (1,409 rows)</div>
+  </div>
+</div>
+
+<!-- Plain-language Metric Guide -->
+<div class="metric-guide section-spacer">
+  <div class="metric-guide-item">
+    <strong>Precision</strong>
+    <span>Of customers flagged to leave, how many actually left?</span>
+  </div>
+  <div class="metric-guide-item">
+    <strong>Recall</strong>
+    <span>Of all customers who actually left, how many did the model catch?</span>
+  </div>
+  <div class="metric-guide-item">
+    <strong>F1-Score</strong>
+    <span>Single balance between Precision and Recall.</span>
+  </div>
+  <div class="metric-guide-item">
+    <strong>ROC-AUC</strong>
+    <span>How well the model separates churners from staying customers.</span>
+  </div>
+  <div class="metric-guide-item">
+    <strong>PR-AUC</strong>
+    <span>Precision–recall balance, especially useful when churn is imbalanced (~26.5%).</span>
+  </div>
+</div>
+
+<!-- Model Comparison Table (all 11 columns fit cleanly without clipping) -->
+<div class="panel section-spacer">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Model Benchmark Comparison</h3>
+      <p class="panel-subtitle">Tested across 5 balanced data splits (validation CV) and scored once on the untouched 20% test set (1,409 customers).</p>
+    </div>
+    <span class="badge badge-teal" id="mlSelectionMethodBadge">CV Multi-Metric Score</span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table table-compact">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th class="num">Thr.</th>
+          <th class="num" title="Validation mean PR-AUC across 5 splits">CV PR-AUC</th>
+          <th class="num" title="Validation mean ROC-AUC across 5 splits">CV ROC-AUC</th>
+          <th class="num">Test Acc</th>
+          <th class="num">Precision</th>
+          <th class="num">Recall</th>
+          <th class="num">F1</th>
+          <th class="num">ROC-AUC</th>
+          <th class="num">PR-AUC</th>
+          <th class="num">Score</th>
+        </tr>
+      </thead>
+      <tbody id="modelComparisonTbody">
+        <tr><td colspan="11" class="loading-state">Loading model evaluation results…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ROC & PR Curves (spacious 2-column row so legends never squeeze charts) -->
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">ROC Curves (Held-Out Test Set)</h3>
+        <p class="panel-subtitle">Closer to the top-left corner means stronger separation between churners and retained customers.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartRocCurves"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Precision–Recall Curves (Held-Out Test Set)</h3>
+        <p class="panel-subtitle">Shows the trade-off between catching more churners (recall) and keeping alerts accurate (precision).</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartPrCurves"></canvas></div>
+  </div>
+</div>
+
+<!-- Metric Comparison Chart -->
+<div class="panel section-spacer">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Side-by-Side Test Metric Comparison</h3>
+      <p class="panel-subtitle">Recall, F1, PR-AUC, and ROC-AUC on the held-out test set at each model's validation-selected threshold.</p>
+    </div>
+  </div>
+  <div class="chart-container short"><canvas id="chartModelCompare"></canvas></div>
+</div>
+
+<!-- Interactive Model Deep-Dive: Threshold Explorer & Confusion Matrix -->
+<div class="panel section-spacer">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Threshold Explorer &amp; Confusion Matrix</h3>
+      <p class="panel-subtitle">Choose the probability level at which a customer is flagged as likely to leave. Notice validation metrics (left) differ slightly from held-out test metrics (right) because the cutoff was NOT tuned on test data.</p>
+    </div>
+    <select id="modelInspectSelect" class="form-control" style="width:220px;"></select>
+  </div>
+  <div class="grid-asymmetric" style="margin:0;gap:0;">
+    <div class="split-panel-left">
+      <div style="padding:12px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span class="panel-title" style="font-size:13.5px;">Validation Trade-Off (5-fold CV, 5,634 rows)</span>
+        <span class="badge badge-gold">Used to pick cutoff</span>
+      </div>
+      <div class="slider-row">
+        <span class="field-label" style="min-width:130px;">Cutoff: <strong class="mono" id="thresholdSliderVal" style="color:var(--accent-primary);">0.32</strong></span>
+        <input type="range" id="thresholdSlider" min="0.20" max="0.80" step="0.02" value="0.32">
+        <button type="button" id="resetThresholdBtn" class="btn btn-ghost btn-sm">Use Selected</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 20px 0;">
+        <div class="kv-item"><div class="kv-key">Val Precision</div><div class="kv-val mono" id="thPrec">—</div></div>
+        <div class="kv-item"><div class="kv-key">Val Recall</div><div class="kv-val mono" id="thRec">—</div></div>
+        <div class="kv-item"><div class="kv-key">Val F1</div><div class="kv-val mono" id="thF1">—</div></div>
+        <div class="kv-item"><div class="kv-key">Flagged %</div><div class="kv-val mono" id="thFlag">—</div></div>
+      </div>
+      <div class="chart-container short"><canvas id="chartThresholdTradeoff"></canvas></div>
+    </div>
+    <div>
+      <div style="padding:14px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="panel-title" style="font-size:13.5px;">Held-Out Test Confusion Matrix (1,409 rows)</span>
+        <span class="badge badge-teal" id="cmThresholdBadge">at selected cutoff</span>
+      </div>
+      <p class="form-hint" style="padding:4px 18px 0;margin:0;" id="cmTestMetricsNote">—</p>
+      <div class="cm-grid" id="confusionMatrixGrid"></div>
+      <div style="padding:0 18px 16px;" id="bestParamsBox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Classification Report -->
+<div class="panel section-spacer">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Classification Report — Selected Model (Held-Out Test Set, 1,409 rows)</h3>
+      <p class="panel-subtitle" id="classReportSubtitle">Uses the exact same test set and validation-selected threshold as the confusion matrix above.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Class / Average</th>
+          <th class="num">Precision</th>
+          <th class="num">Recall</th>
+          <th class="num">F1-Score</th>
+          <th class="num">Support (rows)</th>
+        </tr>
+      </thead>
+      <tbody id="classReportTbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- PROBABILITY CALIBRATION (Raw vs Sigmoid/Platt vs Isotonic)              -->
+<!-- ======================================================================= -->
+<div class="section-divider-header">
+  <h2>Probability Calibration Analysis</h2>
+  <p>Checks whether predicted churn probabilities match actual observed churn frequencies. Fitted strictly on training data (5-fold CV) and compared on the untouched held-out test set (1,409 rows).</p>
+</div>
+
+<div class="callout callout-teal">
+  <div>
+    <strong>Why calibration matters:</strong> A model can rank churners accurately (high ROC-AUC) while outputting overly confident or shifted probabilities.
+    <strong>Brier Score</strong> measures average squared probability error (lower is better; 0 = perfect).
+    In a <strong>reliability diagram</strong>, points closer to the dashed diagonal mean better-calibrated probabilities. Note: a 90% prediction is a group-level risk estimate, not a guarantee that 90% of any individual case will churn.
+  </div>
+</div>
+
+<div class="grid-3" id="calibrationCards"></div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Reliability Diagram (Held-Out Test Set)</h3>
+        <p class="panel-subtitle">Mean predicted probability (X) vs actual observed churn rate (Y) per probability bin.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartReliability"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Predicted Probability Distribution</h3>
+        <p class="panel-subtitle">Compares how Raw, Sigmoid (Platt), and Isotonic scores distribute across the test set.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartProbDist"></canvas></div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- LIFT & CUMULATIVE GAINS ANALYSIS                                        -->
+<!-- ======================================================================= -->
+<div class="section-divider-header">
+  <h2>Lift &amp; Cumulative Gains Analysis</h2>
+  <p id="liftSubtitle">Shows how effectively the model concentrates actual churners into the highest-risk targeting deciles (held-out test set, 1,409 customers).</p>
+</div>
+
+<div class="kpi-grid kpi-grid-3" id="liftHighlights"></div>
+
+<div class="callout callout-gold" id="liftPlainSentence">Loading lift insight…</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Cumulative Gains Curve</h3>
+        <p class="panel-subtitle">Percentage of all actual churners captured as you contact a larger share of ranked customers.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartCumGains"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Lift Chart vs Random Targeting</h3>
+        <p class="panel-subtitle">How many times better the model finds churners compared to random outreach (baseline = 1.0×).</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartLift"></canvas></div>
+  </div>
+</div>
+
+<div class="panel section-spacer">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Decile Targeting Table (Held-Out Test Set)</h3>
+      <p class="panel-subtitle">Customers ranked highest to lowest by predicted churn probability.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table table-compact">
+      <thead>
+        <tr>
+          <th>Top %</th>
+          <th class="num">Targeted</th>
+          <th class="num">Prob Range</th>
+          <th class="num">Churners in Decile</th>
+          <th class="num">Cum. Churners</th>
+          <th class="num">% All Churners Captured</th>
+          <th class="num">Group Precision</th>
+          <th class="num">Cum. Lift</th>
+        </tr>
+      </thead>
+      <tbody id="liftDecileTbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- BUSINESS IMPACT & ROI SIMULATOR                                         -->
+<!-- ======================================================================= -->
+<div class="section-divider-header">
+  <h2>Business Impact &amp; ROI Simulator</h2>
+  <p>Translate model probabilities into estimated retention economics. Adjust campaign assumptions below to compare the current operating threshold (<strong>0.32</strong>) against an estimated profit-maximizing cutoff.</p>
+</div>
+
+<div class="callout callout-gold">
+  <div>
+    <strong>Methodology (No Test-Set Leakage):</strong> The recommended threshold is selected strictly on
+    <strong>5-fold OOF validation data (X_train, 5,634 rows)</strong> — <em>never</em> on the held-out test set.
+    Both the existing operating cutoff (<strong>0.32</strong>) and the OOF-selected cutoff are then evaluated once on the
+    <strong>untouched held-out test set (X_test, 1,409 rows)</strong> as a <strong>retrospective simulation</strong>.
+    <code>CLV = Monthly Charges × Expected Remaining Tenure</code>.
+    <code>Net Profit = (TP × CLV × Success Rate) − (Targeted × [Offer Cost + Contact Cost])</code>.
+    These figures are simulated planning estimates — not proven future revenue or actual campaign outcomes.
+  </div>
+</div>
+
+<div class="panel section-spacer">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Campaign Assumptions</h3>
+      <p class="panel-subtitle">Change any input to recalculate thresholds 0.05 to 0.95 live without double-counting offer costs.</p>
+    </div>
+    <button type="button" id="roiResetBtn" class="btn btn-secondary btn-sm">Reset Defaults</button>
+  </div>
+  <div class="panel-pad">
+    <div class="roi-inputs-grid">
+      <div>
+        <label class="field-label" for="roiOfferCost">Retention Offer Cost ($ / targeted)</label>
+        <input type="number" id="roiOfferCost" class="form-control" value="25" min="0" max="5000" step="1">
+      </div>
+      <div>
+        <label class="field-label" for="roiContactCost">Contact / Campaign Cost ($ / targeted)</label>
+        <input type="number" id="roiContactCost" class="form-control" value="5" min="0" max="1000" step="1">
+      </div>
+      <div>
+        <label class="field-label" for="roiSuccessRate">Assumed Success Rate (%)</label>
+        <input type="number" id="roiSuccessRate" class="form-control" value="25" min="1" max="100" step="1">
+      </div>
+      <div>
+        <label class="field-label" for="roiRemainingTenure">Est. Remaining Lifetime (months)</label>
+        <input type="number" id="roiRemainingTenure" class="form-control" value="12" min="1" max="72" step="1">
+      </div>
+      <div>
+        <label class="field-label" for="roiMonthlyOverride">Monthly Charges Override ($)</label>
+        <input type="number" id="roiMonthlyOverride" class="form-control" placeholder="Blank = actual charges" min="0" max="10000" step="1">
+      </div>
+      <div>
+        <label class="field-label" for="roiBudget">Campaign Budget Cap ($)</label>
+        <input type="number" id="roiBudget" class="form-control" placeholder="0 = unlimited" min="0" max="10000000" step="500">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Current Operating Threshold</div>
+    <div class="kpi-value accent" id="roiCurrThr">0.32</div>
+    <div class="kpi-foot" id="roiCurrProfit">Test Est. Net Profit: —</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">OOF-Selected Cutoff (X_train)</div>
+    <div class="kpi-value gold" id="roiOptThr">—</div>
+    <div class="kpi-foot" id="roiOptProfit">Test Est. Net Profit: —</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Test Profit Difference</div>
+    <div class="kpi-value success" id="roiProfitDiff">—</div>
+    <div class="kpi-foot" id="roiRecommendedNote">Untouched X_test vs current 0.32 cutoff</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Test Metrics at OOF Cutoff</div>
+    <div class="kpi-value" style="font-size:20px;padding-top:4px;" id="roiOptSaved">—</div>
+    <div class="kpi-foot" id="roiOptCostFoot">Targeted / Campaign Cost</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">OOF Validation Profit vs Threshold (Selection Curve)</h3>
+        <p class="panel-subtitle" id="roiProfitSub">Used to select the recommended cutoff strictly on X_train OOF (5,634 rows), NOT on test data.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartRoiProfit"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Retrospective Test Cost vs Retained Value</h3>
+        <p class="panel-subtitle">Untouched X_test (1,409 rows) shown for retrospective evaluation only — not used for threshold selection.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartRoiCostBenefit"></canvas></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Retrospective Test Targeted vs Saved</h3>
+        <p class="panel-subtitle">Shows how targeting volume scales relative to expected saved churners (X_test, 1,409 rows).</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartRoiTargeted"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Retrospective Test Inspector (Read-Only)</h3>
+        <p class="panel-subtitle">Inspect X_test counts at any cutoff (0.05–0.95). Do not select future production cutoffs from test data.</p>
+      </div>
+    </div>
+    <div class="slider-row">
+      <span class="field-label" style="min-width:125px;">Inspect Cutoff: <strong class="mono" id="roiInspectVal" style="color:var(--accent-primary);">0.32</strong></span>
+      <input type="range" id="roiInspectSlider" min="0.05" max="0.95" step="0.01" value="0.32">
+      <button type="button" id="roiJumpOptBtn" class="btn btn-ghost btn-sm">Jump to OOF Cutoff</button>
+    </div>
+    <div class="panel-pad" id="roiInspectMetrics"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/models.js' %}"></script>
+<script src="{% static 'js/models_advanced.js' %}"></script>
+{% endblock %}
+

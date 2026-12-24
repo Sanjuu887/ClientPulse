@@ -1,0 +1,692 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — ClientPulse</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101820'/%3E%3Cpath d='M4 17h4.5l3-8 5 14 3.2-9 2.3 3H28' fill='none' stroke='%2316B8A6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='17' r='2.2' fill='%23D4AF70'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/clientpulse.css' %}">
+  <link rel="stylesheet" href="{% static 'css/guide.css' %}">
+</head>
+<body class="doc-body">
+
+  <!-- Sticky Documentation Header -->
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="docMenuBtn" aria-label="Toggle documentation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="{% url 'guide' %}" class="doc-brand" data-nav="landing">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 13h3.2l2.3-6 4 11 2.5-7 1.8 2H21" stroke="#16B8A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="13" r="1.7" fill="#D4AF70"/></svg>
+        <span>ClientPulse</span>
+        <span class="doc-brand-sep">/</span>
+        <span class="doc-brand-sub">Documentation</span>
+      </a>
+    </div>
+    <div class="doc-topbar-right">
+      <div class="doc-search-wrap">
+        <svg class="doc-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="docSearch" class="doc-search-input" placeholder="Search docs…">
+      </div>
+      <a href="{% url 'home' %}" class="btn btn-secondary btn-sm">← Back to App</a>
+    </div>
+  </header>
+
+  <div class="doc-backdrop" id="docBackdrop"></div>
+
+  <div class="doc-shell">
+    <!-- A. Left Navigation Sidebar -->
+    <aside class="doc-sidebar" id="docSidebar" aria-label="Documentation navigation">
+      <div class="doc-nav-group">
+        <button type="button" class="doc-nav-item active" data-section="landing">Documentation Home</button>
+      </div>
+
+      <div class="doc-nav-group">
+        <div class="doc-nav-heading">Getting Started</div>
+        <button type="button" class="doc-nav-item" data-section="project-overview">Project Overview</button>
+        <button type="button" class="doc-nav-item" data-section="problem-statement">Problem Statement</button>
+        <button type="button" class="doc-nav-item" data-section="how-it-works">How ClientPulse Works</button>
+      </div>
+
+      <div class="doc-nav-group">
+        <div class="doc-nav-heading">Data &amp; Machine Learning</div>
+        <button type="button" class="doc-nav-item" data-section="dataset">Dataset</button>
+        <button type="button" class="doc-nav-item" data-section="preprocessing">Data Preprocessing</button>
+        <button type="button" class="doc-nav-item" data-section="eda">Exploratory Data Analysis</button>
+        <button type="button" class="doc-nav-item" data-section="model-training">Model Training</button>
+        <button type="button" class="doc-nav-item" data-section="model-evaluation">Model Evaluation</button>
+        <button type="button" class="doc-nav-item" data-section="calibration">Probability Calibration</button>
+        <button type="button" class="doc-nav-item" data-section="shap">SHAP Explainability</button>
+        <button type="button" class="doc-nav-item" data-section="segmentation">Customer Segmentation</button>
+      </div>
+
+      <div class="doc-nav-group">
+        <div class="doc-nav-heading">Business Intelligence</div>
+        <button type="button" class="doc-nav-item" data-section="churn-risk">Churn Risk Analysis</button>
+        <button type="button" class="doc-nav-item" data-section="roi">ROI &amp; Business Impact</button>
+        <button type="button" class="doc-nav-item" data-section="lift-gains">Lift &amp; Cumulative Gains</button>
+        <button type="button" class="doc-nav-item" data-section="drift">Data Drift Monitoring</button>
+        <button type="button" class="doc-nav-item" data-section="uplift">Experimental Uplift Modeling</button>
+      </div>
+
+      <div class="doc-nav-group">
+        <div class="doc-nav-heading">Application Architecture</div>
+        <button type="button" class="doc-nav-item" data-section="architecture">System Architecture</button>
+        <button type="button" class="doc-nav-item" data-section="backend-apis">Backend &amp; APIs</button>
+        <button type="button" class="doc-nav-item" data-section="frontend">Frontend &amp; Features</button>
+        <button type="button" class="doc-nav-item" data-section="structure">Project Structure</button>
+      </div>
+
+      <div class="doc-nav-group">
+        <div class="doc-nav-heading">Operations</div>
+        <button type="button" class="doc-nav-item" data-section="setup">Installation &amp; Setup</button>
+        <button type="button" class="doc-nav-item" data-section="testing">Testing</button>
+        <button type="button" class="doc-nav-item" data-section="deployment">Deployment</button>
+        <button type="button" class="doc-nav-item" data-section="limitations">Limitations &amp; Future Scope</button>
+      </div>
+    </aside>
+
+    <!-- B. Wide Main Content Area (one focused section at a time) -->
+    <main class="doc-main" id="docMain">
+
+      <!-- ================================================================ -->
+      <!-- LANDING PAGE (/guide/)                                           -->
+      <!-- ================================================================ -->
+      <article class="doc-article active" id="sec-landing" data-group="Documentation" data-title="Documentation Home">
+        <div class="doc-hero">
+          <div class="doc-breadcrumb">Project Documentation</div>
+          <h1 class="doc-hero-title">ClientPulse</h1>
+          <div class="doc-hero-sub">Customer Churn Prediction &amp; Retention Intelligence Platform</div>
+          <p class="doc-lead" style="margin-bottom:14px;">
+            ClientPulse uses machine learning to identify customers who may leave a business, explain the factors behind their risk, and help businesses make more informed retention decisions.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" data-goto="how-it-works">View Workflow →</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-goto="model-evaluation">Model Results</button>
+            <a href="{% url 'home' %}" class="btn btn-ghost btn-sm">Open Dashboard</a>
+          </div>
+        </div>
+
+        <h2 class="no-rule">Key Metrics at a Glance</h2>
+        <div class="doc-metrics-row">
+          <div class="doc-metric"><div class="doc-metric-val">7,043</div><div class="doc-metric-lbl">IBM Telco records (5,634 train / 1,409 test)</div></div>
+          <div class="doc-metric"><div class="doc-metric-val accent">0.8472</div><div class="doc-metric-lbl">XGBoost Test ROC-AUC (PR-AUC: 0.6630)</div></div>
+          <div class="doc-metric"><div class="doc-metric-val accent">75.4%</div><div class="doc-metric-lbl">Test Recall at threshold 0.32 (F1: 0.6373)</div></div>
+          <div class="doc-metric"><div class="doc-metric-val gold">51.34%</div><div class="doc-metric-lbl">Churners captured in top 20% (2.57× lift)</div></div>
+        </div>
+
+        <h2>End-to-End System Workflow</h2>
+        <div class="doc-diagram-box">
+          <svg viewBox="0 0 820 175" width="100%" style="min-width:640px;display:block;" role="img" aria-label="ClientPulse workflow diagram">
+            <!-- Main Row -->
+            <rect x="6" y="18" width="104" height="44" rx="7" fill="#172631" stroke="#364f61"/>
+            <text x="58" y="37" fill="#E8EDF2" font-size="10.5" font-weight="600" text-anchor="middle">Raw Data</text>
+            <text x="58" y="51" fill="#91A0AE" font-size="9" text-anchor="middle">7,043 CSV rows</text>
+            <path d="M110 40 L128 40" stroke="#16B8A6" stroke-width="1.8"/>
+            <rect x="128" y="18" width="110" height="44" rx="7" fill="#172631" stroke="#364f61"/>
+            <text x="183" y="37" fill="#E8EDF2" font-size="10.5" font-weight="600" text-anchor="middle">Preprocess</text>
+            <text x="183" y="51" fill="#91A0AE" font-size="9" text-anchor="middle">ColumnTransformer</text>
+            <path d="M238 40 L256 40" stroke="#16B8A6" stroke-width="1.8"/>
+            <rect x="256" y="18" width="112" height="44" rx="7" fill="#172631" stroke="#16B8A6"/>
+            <text x="312" y="37" fill="#E8EDF2" font-size="10.5" font-weight="600" text-anchor="middle">Model Training</text>
+            <text x="312" y="51" fill="#91A0AE" font-size="9" text-anchor="middle">5 models, 5-fold CV</text>
+            <path d="M368 40 L386 40" stroke="#16B8A6" stroke-width="1.8"/>
+            <rect x="386" y="18" width="108" height="44" rx="7" fill="#172631" stroke="#16B8A6"/>
+            <text x="440" y="37" fill="#E8EDF2" font-size="10.5" font-weight="600" text-anchor="middle">Evaluation</text>
+            <text x="440" y="51" fill="#91A0AE" font-size="9" text-anchor="middle">XGBoost • thr 0.32</text>
+            <path d="M494 40 L512 40" stroke="#16B8A6" stroke-width="1.8"/>
+            <rect x="512" y="18" width="112" height="44" rx="7" fill="#172631" stroke="#D4AF70"/>
+            <text x="568" y="37" fill="#E8EDF2" font-size="10.5" font-weight="600" text-anchor="middle">Prediction &amp; SHAP</text>
+            <text x="568" y="51" fill="#91A0AE" font-size="9" text-anchor="middle">Local + global drivers</text>
+            <path d="M624 40 L642 40" stroke="#16B8A6" stroke-width="1.8"/>
+            <rect x="642" y="18" width="170" height="44" rx="7" fill="#172631" stroke="#42B883"/>
+            <text x="727" y="37" fill="#E8EDF2" font-size="10.5" font-weight="600" text-anchor="middle">Retention Intelligence</text>
+            <text x="727" y="51" fill="#91A0AE" font-size="9" text-anchor="middle">Queue, Segments &amp; ROI</text>
+
+            <!-- Connectors to Supporting Diagnostics -->
+            <path d="M183 62 L183 108" stroke="#5AA9E6" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <path d="M440 62 L440 108" stroke="#D4AF70" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <path d="M568 62 L568 108" stroke="#42B883" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <path d="M727 62 L727 108" stroke="#E36C73" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+            <!-- Supporting Modules Row -->
+            <rect x="92" y="108" width="182" height="46" rx="7" fill="#111c25" stroke="#5AA9E6"/>
+            <text x="183" y="128" fill="#E8EDF2" font-size="10" font-weight="600" text-anchor="middle">Data Drift Monitoring (PSI)</text>
+            <text x="183" y="143" fill="#91A0AE" font-size="8.8" text-anchor="middle">Batch CSV vs X_train baseline</text>
+
+            <rect x="330" y="108" width="196" height="46" rx="7" fill="#111c25" stroke="#D4AF70"/>
+            <text x="428" y="128" fill="#E8EDF2" font-size="10" font-weight="600" text-anchor="middle">Calibration &amp; Lift / Gains</text>
+            <text x="428" y="143" fill="#91A0AE" font-size="8.8" text-anchor="middle">Brier score &amp; top-decile targeting</text>
+
+            <rect x="542" y="108" width="126" height="46" rx="7" fill="#111c25" stroke="#42B883"/>
+            <text x="605" y="128" fill="#E8EDF2" font-size="10" font-weight="600" text-anchor="middle">K-Means (k=4)</text>
+            <text x="605" y="143" fill="#91A0AE" font-size="8.8" text-anchor="middle">Target-free segments</text>
+
+            <rect x="684" y="108" width="128" height="46" rx="7" fill="#111c25" stroke="#E36C73"/>
+            <text x="748" y="128" fill="#E8EDF2" font-size="10" font-weight="600" text-anchor="middle">Uplift (Simulated)</text>
+            <text x="748" y="143" fill="#91A0AE" font-size="8.8" text-anchor="middle">T-Learner experiment</text>
+          </svg>
+        </div>
+
+        <h2>Explore Documentation</h2>
+        <div class="doc-cat-links">
+          <button type="button" class="doc-cat-link" data-goto="project-overview">
+            <strong>Getting Started</strong>
+            <span>Project purpose, business problem, and complete pipeline flow</span>
+          </button>
+          <button type="button" class="doc-cat-link" data-goto="dataset">
+            <strong>Data &amp; Machine Learning</strong>
+            <span>Dataset schema, leakage-free preprocessing, XGBoost, SHAP &amp; K-Means</span>
+          </button>
+          <button type="button" class="doc-cat-link" data-goto="roi">
+            <strong>Business Intelligence</strong>
+            <span>Risk tiers, OOF ROI simulator, lift curves, PSI drift &amp; simulated uplift</span>
+          </button>
+          <button type="button" class="doc-cat-link" data-goto="architecture">
+            <strong>Architecture &amp; Operations</strong>
+            <span>Django REST APIs, frontend stack, folder structure, setup &amp; Render config</span>
+          </button>
+        </div>
+
+        <h2>Technology Stack</h2>
+        <div class="doc-stack-line">
+          <span class="doc-tag">Python 3.11+</span>
+          <span class="doc-tag">Pandas &amp; NumPy</span>
+          <span class="doc-tag">scikit-learn</span>
+          <span class="doc-tag">XGBoost</span>
+          <span class="doc-tag">SHAP</span>
+          <span class="doc-tag">Django &amp; DRF</span>
+          <span class="doc-tag">SQLite</span>
+          <span class="doc-tag">HTML / CSS / JS</span>
+          <span class="doc-tag">Chart.js 4.4</span>
+          <span class="doc-tag">Gunicorn &amp; WhiteNoise</span>
+        </div>
+      </article>
+
+      <!-- GETTING STARTED -->
+      <article class="doc-article" id="sec-project-overview" data-group="Getting Started" data-title="Project Overview">
+        <div class="doc-breadcrumb">Getting Started</div>
+        <h1 class="doc-title">Project Overview</h1>
+        <p class="doc-lead">ClientPulse turns raw telecom subscriber records into ranked churn risks, human-readable explanations, and planning tools for retention teams.</p>
+        <p>Built on the existing Django and scikit-learn foundation of <code>Customer_Churn_Prediction_System</code>, ClientPulse adds end-to-end leakage prevention, 19-feature modeling, SHAP explainability, probability calibration, lift analysis, OOF-validated ROI simulation, batch CSV drift monitoring, and an interactive web interface across 11 routes.</p>
+        <h2>Core Capabilities</h2>
+        <ul>
+          <li><strong>Explore historical churn:</strong> Filter KPIs and distributions across 7,043 IBM Telco accounts.</li>
+          <li><strong>Score individuals &amp; batches:</strong> Predict churn probability with schema validation and SQLite metadata logging.</li>
+          <li><strong>Explain risk transparently:</strong> Combine global and per-customer SHAP values with clear positive/negative drivers.</li>
+          <li><strong>Prioritize retention budgets:</strong> Pair lift/gains curves, target-free K-Means segments, and an OOF-validated ROI simulator.</li>
+        </ul>
+      </article>
+
+      <article class="doc-article" id="sec-problem-statement" data-group="Getting Started" data-title="Problem Statement">
+        <div class="doc-breadcrumb">Getting Started</div>
+        <h1 class="doc-title">Problem Statement</h1>
+        <p class="doc-lead">Customer churn happens when existing subscribers cancel their service. Replacing a departing customer typically costs far more than keeping one.</p>
+        <p>A retention team working with limited budget needs three concrete answers before a cancellation occurs:</p>
+        <ol>
+          <li><strong>Who is at risk?</strong> Which active accounts resemble past churners most closely?</li>
+          <li><strong>Why are they at risk?</strong> Are short tenure, month-to-month billing, pricing, or missing support driving the score?</li>
+          <li><strong>Who should be contacted first?</strong> How many customers should receive outreach given offer costs and expected customer value?</li>
+        </ol>
+        <div class="doc-note teal">
+          ClientPulse separates <strong>historical churn</strong> (actual past labels in the dataset) from <strong>model-predicted risk</strong> (current probability estimates). Those two measurements are never mixed.
+        </div>
+      </article>
+
+      <article class="doc-article" id="sec-how-it-works" data-group="Getting Started" data-title="How ClientPulse Works">
+        <div class="doc-breadcrumb">Getting Started</div>
+        <h1 class="doc-title">How ClientPulse Works</h1>
+        <p class="doc-lead">Offline training produces versioned artifacts that the Django backend loads once at startup to power live scoring and analytics.</p>
+        <ol>
+          <li><strong>Raw data ingestion:</strong> <code>src/data_utils.py</code> validates required columns and cleans whitespace without touching <code>data/telco_churn.csv</code>.</li>
+          <li><strong>Leakage-free splitting &amp; training:</strong> <code>src/main.py</code> splits 80/20 stratified, fits preprocessing strictly inside 5-fold CV, selects XGBoost, and saves <code>best_churn_model.pkl</code>.</li>
+          <li><strong>Post-training evaluation:</strong> <code>src/advanced_ml.py</code> generates probability calibration, lift/gains tables, the PSI training baseline, and separate OOF/test ROI cohorts.</li>
+          <li><strong>Unsupervised &amp; experimental modules:</strong> <code>src/clustering.py</code> creates 4 target-free K-Means segments; <code>src/uplift_model.py</code> runs a clearly labeled simulated T-Learner experiment.</li>
+          <li><strong>Web serving:</strong> Django loads the cached pipeline in <code>model_loader.py</code> and serves REST endpoints consumed by vanilla JavaScript and locally bundled Chart.js.</li>
+        </ol>
+      </article>
+
+      <!-- DATA & MACHINE LEARNING -->
+      <article class="doc-article" id="sec-dataset" data-group="Data & Machine Learning" data-title="Dataset">
+        <div class="doc-breadcrumb">Data &amp; Machine Learning</div>
+        <h1 class="doc-title">Dataset Overview</h1>
+        <p class="doc-lead">ClientPulse uses the unmodified IBM Telco Customer Churn CSV (<code>data/telco_churn.csv</code>).</p>
+        <div class="doc-metrics-row">
+          <div class="doc-metric"><div class="doc-metric-val">{{ quality.raw_rows }}</div><div class="doc-metric-lbl">Total records (0 duplicate IDs)</div></div>
+          <div class="doc-metric"><div class="doc-metric-val accent">{{ quality.feature_count }}</div><div class="doc-metric-lbl">Model predictor features</div></div>
+          <div class="doc-metric"><div class="doc-metric-val" style="color:var(--danger);">{{ quality.churn_counts.Yes }}</div><div class="doc-metric-lbl">Churned ({{ quality.churn_rate_pct }}%)</div></div>
+          <div class="doc-metric"><div class="doc-metric-val" style="color:var(--success);">{{ quality.churn_counts.No }}</div><div class="doc-metric-lbl">Retained (73.46%)</div></div>
+        </div>
+        <h2>Feature Groups</h2>
+        <ul>
+          <li><strong>Numeric (4):</strong> <code>SeniorCitizen</code>, <code>tenure</code> (months), <code>MonthlyCharges</code>, <code>TotalCharges</code>.</li>
+          <li><strong>Demographics (3):</strong> <code>gender</code>, <code>Partner</code>, <code>Dependents</code>.</li>
+          <li><strong>Services (9):</strong> <code>PhoneService</code>, <code>MultipleLines</code>, <code>InternetService</code>, <code>OnlineSecurity</code>, <code>OnlineBackup</code>, <code>DeviceProtection</code>, <code>TechSupport</code>, <code>StreamingTV</code>, <code>StreamingMovies</code>.</li>
+          <li><strong>Billing &amp; Contract (3):</strong> <code>Contract</code>, <code>PaperlessBilling</code>, <code>PaymentMethod</code>.</li>
+          <li><strong>Excluded from ML:</strong> <code>customerID</code> (identifier only) and <code>Churn</code> (target label).</li>
+        </ul>
+        <p><strong>Data quality finding:</strong> <code>TotalCharges</code> has <strong>{{ quality.missing_total_charges_coerced }}</strong> blank strings for brand-new accounts (<code>tenure = 0</code>), coerced safely to <code>NaN</code> for fold-safe imputation.</p>
+      </article>
+
+      <article class="doc-article" id="sec-preprocessing" data-group="Data & Machine Learning" data-title="Data Preprocessing">
+        <div class="doc-breadcrumb">Data &amp; Machine Learning</div>
+        <h1 class="doc-title">Data Preprocessing</h1>
+        <p class="doc-lead">All statistical transformations live inside a scikit-learn <code>ColumnTransformer</code> and <code>Pipeline</code> so training and inference stay identical.</p>
+        <div class="doc-qa-grid">
+          <div><div class="doc-qa-label">What is it?</div><p>Cleaning raw types, handling missing values, scaling numbers, and one-hot encoding categories before model fitting.</p></div>
+          <div><div class="doc-qa-label">Why did we use it?</div><p>The original repo scaled and encoded on the full dataset before splitting, causing data leakage. Wrapping transformers inside a Pipeline eliminates that risk.</p></div>
+          <div><div class="doc-qa-label">How it works here</div><p>Numeric columns use median imputation + <code>StandardScaler</code>; categorical columns use mode imputation + <code>OneHotEncoder(handle_unknown="ignore")</code>.</p></div>
+          <div><div class="doc-qa-label">What the result means</div><p>Validation scores stay honest, unseen categories cannot crash live requests, and inference reproduces training transforms automatically.</p></div>
+        </div>
+        <pre><code>X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)  # Train: 5,634 rows | Held-out Test: 1,409 rows (both ~26.54% churn)</code></pre>
+      </article>
+
+      <article class="doc-article" id="sec-eda" data-group="Data & Machine Learning" data-title="Exploratory Data Analysis">
+        <div class="doc-breadcrumb">Data &amp; Machine Learning</div>
+        <h1 class="doc-title">Exploratory Data Analysis</h1>
+        <p class="doc-lead">Verified historical patterns across all 7,043 IBM Telco accounts (explore interactively on the <a href="{% url 'home' %}">Overview Dashboard</a>).</p>
+        <ul>
+          <li><strong>Class balance:</strong> 26.54% churned (1,869) vs 73.46% retained (5,174) — moderately imbalanced.</li>
+          <li><strong>Contract length:</strong> 88.6% of churned customers were on Month-to-month contracts vs 42.9% of retained.</li>
+          <li><strong>Tenure:</strong> Churned accounts average 18.0 months vs 37.6 months for retained accounts.</li>
+          <li><strong>Monthly charges:</strong> Churned accounts average $74.44/mo vs $61.27/mo retained (overall mean: ${{ overview_kpis.avg_monthly_charges }}/mo).</li>
+          <li><strong>Service &amp; payment signals:</strong> Fiber optic internet (69.4% of churned vs 34.8% retained), Electronic check payments (57.3% vs 25.0%), and missing Tech Support or Online Security correlate strongly with higher historical churn.</li>
+        </ul>
+      </article>
+
+      <article class="doc-article" id="sec-model-training" data-group="Data & Machine Learning" data-title="Model Training">
+        <div class="doc-breadcrumb">Data &amp; Machine Learning</div>
+        <h1 class="doc-title">Machine Learning Models</h1>
+        <p class="doc-lead">Five candidate classification pipelines were tuned with <code>RandomizedSearchCV</code> across 5-fold Stratified Cross-Validation on <code>X_train</code> (5,634 rows).</p>
+        <div class="doc-qa-grid">
+          <div><div class="doc-qa-label">What is XGBoost?</div><p>A gradient-boosted tree ensemble that builds decision trees sequentially, each correcting the errors of earlier trees.</p></div>
+          <div><div class="doc-qa-label">Why selected?</div><p>Highest CV composite score (<code>0.7237</code>) using 35% PR-AUC, 30% ROC-AUC, 25% tuned F1, and 10% tuned Recall — chosen strictly on CV, never test data.</p></div>
+          <div><div class="doc-qa-label">How it predicts</div><p>Takes 19 raw customer inputs → saved <code>ColumnTransformer</code> → outputs churn probability (0–1) → applies cutoff <code>0.32</code> for Yes/No class.</p></div>
+          <div><div class="doc-qa-label">Result meaning</div><p>Strong non-linear capture of contract, tenure, and pricing interactions while SHAP preserves interpretability.</p></div>
+        </div>
+        <div class="doc-table-wrap">
+          <table class="data-table table-compact">
+            <thead><tr><th>Model</th><th class="num">OOF Thr.</th><th class="num">CV PR-AUC</th><th class="num">CV ROC-AUC</th><th class="num">Test Recall</th><th class="num">Test F1</th><th class="num">Test ROC-AUC</th><th class="num">Test PR-AUC</th><th class="num">Score</th></tr></thead>
+            <tbody>
+              {% for m in comparison_models %}
+              <tr {% if m.model_name == meta.model_name %}style="background:rgba(22,184,166,0.08);"{% endif %}>
+                <td style="font-weight:600;color:var(--text-primary);">{{ m.model_name }}{% if m.model_name == meta.model_name %} <span class="badge badge-teal">Selected</span>{% endif %}</td>
+                <td class="num mono">{{ m.test.threshold|floatformat:2 }}</td>
+                <td class="num mono">{{ m.cv.cv_pr_auc_mean|floatformat:4 }}</td>
+                <td class="num mono">{{ m.cv.cv_roc_auc_mean|floatformat:4 }}</td>
+                <td class="num mono">{{ m.test.recall|floatformat:4 }}</td>
+                <td class="num mono">{{ m.test.f1|floatformat:4 }}</td>
+                <td class="num mono">{{ m.test.roc_auc|floatformat:4 }}</td>
+                <td class="num mono">{{ m.test.pr_auc|floatformat:4 }}</td>
+                <td class="num mono" style="font-weight:700;">{{ m.selection_score|floatformat:4 }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="doc-article" id="sec-model-evaluation" data-group="Data & Machine Learning" data-title="Model Evaluation">
+        <div class="doc-breadcrumb">Data &amp; Machine Learning</div>
+        <h1 class="doc-title">Model Evaluation</h1>
+        <p class="doc-lead">Validation metrics select the model and cutoff; held-out test metrics measure final untouched performance.</p>
+        <div class="doc-table-wrap">
+          <table class="data-table table-compact">
+            <thead><tr><th>Dataset &amp; Threshold</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">ROC-AUC</th><th class="num">PR-AUC</th></tr></thead>
+            <tbody>
+              <tr><td>Held-out Test (1,409) • default 0.50</td><td class="num mono">0.8070</td><td class="num mono">0.6759</td><td class="num mono">0.5241</td><td class="num mono">0.5904</td><td class="num mono">0.8472</td><td class="num mono">0.6630</td></tr>
+              <tr style="background:rgba(22,184,166,0.08);"><td style="font-weight:600;color:var(--text-primary);">Held-out Test (1,409) • operating 0.32</td><td class="num mono">0.7722</td><td class="num mono">0.5519</td><td class="num mono"><strong>0.7540</strong></td><td class="num mono"><strong>0.6373</strong></td><td class="num mono">0.8472</td><td class="num mono">0.6630</td></tr>
+              <tr><td>OOF Validation (5,634) • cutoff 0.32</td><td class="num mono">0.7771</td><td class="num mono">0.5600</td><td class="num mono">0.7465</td><td class="num mono">0.6399</td><td class="num mono">0.8495</td><td class="num mono">0.6693</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Test Confusion Matrix at 0.32 (1,409 rows):</strong> 806 True Negatives, 229 False Positives, 92 False Negatives, 282 True Positives.</p>
+        <div class="doc-note teal">Why 0.32 instead of 0.50? Under 26.54% churn imbalance, 0.50 missed nearly half of actual churners (52.4% recall). Lowering the cutoff on OOF validation raised held-out test recall to 75.4% while improving F1 from 0.5904 to 0.6373.</div>
+      </article>
+
+      <article class="doc-article" id="sec-calibration" data-group="Data & Machine Learning" data-title="Probability Calibration">
+        <div class="doc-breadcrumb">Data &amp; Machine Learning</div>
+        <h1 class="doc-title">Probability Calibration</h1>
+        <p class="doc-lead">Calibration checks whether predicted churn probabilities match observed churn frequencies on untouched test data.</p>
+        <div class="doc-qa-grid">
+          <div><div class="doc-qa-label">What is it?</div><p>A measure of probability reliability — among customers scored near 60%, roughly 60% should actually churn.</p></div>
+          <div><div class="doc-qa-label">Why did we use it?</div><p>Downstream risk tiers and ROI calculations rely on accurate probabilities, not just good ranking order (ROC-AUC).</p></div>
+          <div><div class="doc-qa-label">How it works here</div><p>Sigmoid (Platt) and Isotonic calibration were fitted strictly on <code>X_train</code> via 5-fold CV and compared against Raw XGBoost on <code>X_test</code> (1,409 rows).</p></div>
+          <div><div class="doc-qa-label">What the result means</div><p>Raw XGBoost is already well calibrated (Brier <code>0.1347</code>). Platt slightly lowered Log Loss (<code>0.4139 → 0.4133</code>) with identical Brier; Isotonic slightly overfit (<code>0.1356</code>).</p></div>
+        </div>
+        <div class="doc-table-wrap">
+          <table class="data-table table-compact">
+            <thead><tr><th>Method (Evaluated on Held-Out Test Set)</th><th class="num">Brier Score</th><th class="num">Log Loss</th></tr></thead>
+            <tbody>
+              <tr><td>Raw XGBoost</td><td class="num mono">{{ calibration.raw.brier_score|floatformat:4 }}</td><td class="num mono">{{ calibration.raw.log_loss|floatformat:4 }}</td></tr>
+              <tr><td>Sigmoid (Platt)</td><td class="num mono">{{ calibration.sigmoid.brier_score|floatformat:4 }}</td><td class="num mono">{{ calibration.sigmoid.log_loss|floatformat:4 }}</td></tr>
+              <tr><td>Isotonic Regression</td><td class="num mono">{{ calibration.isotonic.brier_score|floatformat:4 }}</td><td class="num mono">{{ calibration.isotonic.log_loss|floatformat:4 }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="doc-article" id="sec-shap" data-group="Data & Machine Learning" data-title="SHAP Explainability">
+        <div class="doc-breadcrumb">Data &amp; Machine Learning</div>
+        <h1 class="doc-title">SHAP Explainability</h1>
+        <p class="doc-lead">Uses <code>{{ exp_method }}</code> to show which customer attributes pushed a prediction higher or lower.</p>
+        <div class="doc-qa-grid">
+          <div><div class="doc-qa-label">What is it?</div><p>A game-theory attribution method that splits each prediction into contributions from individual features.</p></div>
+          <div><div class="doc-qa-label">Why did we use it?</div><p>Retention teams need clear reasons behind a high-risk flag before calling a customer.</p></div>
+          <div><div class="doc-qa-label">How it works here</div><p>Encoded dummy columns are summed back to the 19 readable original features for both global ranking and individual drawer explanations.</p></div>
+          <div><div class="doc-qa-label">What the result means</div><p>Positive values raise risk; negative values lower risk. Note: SHAP reflects model correlations, not real-world causation.</p></div>
+        </div>
+        <h3>Top Global Drivers (Mean |SHAP|)</h3>
+        <ul>
+          {% for item in exp_top %}
+          <li><strong>{{ item.label }}:</strong> <code>{{ item.importance|floatformat:4 }}</code></li>
+          {% endfor %}
+        </ul>
+      </article>
+
+      <article class="doc-article" id="sec-segmentation" data-group="Data & Machine Learning" data-title="Customer Segmentation">
+        <div class="doc-breadcrumb">Data &amp; Machine Learning</div>
+        <h1 class="doc-title">Customer Segmentation</h1>
+        <p class="doc-lead">Unsupervised K-Means clustering on standardized <code>tenure</code>, <code>MonthlyCharges</code>, and <code>TotalCharges</code> across 7,032 customers.</p>
+        <div class="doc-qa-grid">
+          <div><div class="doc-qa-label">What is it?</div><p>Grouping customers with similar tenure and spending behavior without looking at churn labels.</p></div>
+          <div><div class="doc-qa-label">Why did we use it?</div><p>Helps teams tailor messaging by lifecycle stage and spend level instead of treating all accounts identically.</p></div>
+          <div><div class="doc-qa-label">How it works here</div><p>11 blank <code>TotalCharges</code> rows are removed cleanly before scaling; <code>k=2..8</code> evaluated with Elbow and Silhouette score. <code>Churn</code> is excluded from fit features.</p></div>
+          <div><div class="doc-qa-label">What the result means</div><p><code>k={{ seg.selected_k }}</code> (Silhouette <code>{{ seg.selected_silhouette }}</code>) cleanly separates early high-spend churners (48.3% hist. churn) from long-tenure low-spend accounts (5.0%).</p></div>
+        </div>
+        <div class="doc-table-wrap">
+          <table class="data-table table-compact">
+            <thead><tr><th>Cluster</th><th>Label</th><th class="num">Size</th><th class="num">Avg Tenure</th><th class="num">Avg Monthly</th><th class="num">Hist. Churn</th></tr></thead>
+            <tbody>
+              {% for p in seg.profiles %}
+              <tr><td class="mono">C{{ p.cluster_id }}</td><td>{{ p.label }}</td><td class="num mono">{{ p.size }}</td><td class="num mono">{{ p.avg_tenure }} mo</td><td class="num mono">${{ p.avg_monthly_charges }}</td><td class="num mono">{{ p.historical_churn_rate_pct }}%</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- BUSINESS INTELLIGENCE -->
+      <article class="doc-article" id="sec-churn-risk" data-group="Business Intelligence" data-title="Churn Risk Analysis">
+        <div class="doc-breadcrumb">Business Intelligence</div>
+        <h1 class="doc-title">Churn Risk Analysis</h1>
+        <p class="doc-lead">Model probabilities are grouped into three configurable tiers via environment variables (<code>RISK_LOW_MAX</code> and <code>RISK_MEDIUM_MAX</code>).</p>
+        <ul>
+          <li><strong>Low Risk (&lt; 35%):</strong> {{ overview_kpis.model_low_risk_customers }} accounts — standard servicing.</li>
+          <li><strong>Medium Risk (35%–64%):</strong> {{ overview_kpis.model_medium_risk_customers }} accounts — monitor service/billing friction.</li>
+          <li><strong>High Risk (≥ 65%):</strong> {{ overview_kpis.model_high_risk_customers }} accounts ({{ overview_kpis.high_risk_share_pct }}%) — prioritized human review; combined monthly charges of {{ hr_charges_fmt }} (not guaranteed lost revenue).</li>
+        </ul>
+      </article>
+
+      <article class="doc-article" id="sec-roi" data-group="Business Intelligence" data-title="ROI & Business Impact">
+        <div class="doc-breadcrumb">Business Intelligence</div>
+        <h1 class="doc-title">ROI &amp; Business Impact Simulator</h1>
+        <p class="doc-lead">Translates churn probabilities into estimated retention economics inside the <a href="{% url 'models' %}">Model Performance Lab</a>.</p>
+        <div class="doc-qa-grid">
+          <div><div class="doc-qa-label">What is it?</div><p>An interactive cost-benefit sweep across thresholds <code>0.05–0.95</code> using adjustable offer cost, contact cost, success rate, remaining lifetime, and budget cap.</p></div>
+          <div><div class="doc-qa-label">Why did we use it?</div><p>The best F1 threshold (<code>0.32</code>) may not match the best profit cutoff when retention offers are cheap relative to customer lifetime value.</p></div>
+          <div><div class="doc-qa-label">How it works here</div><p>The recommended cutoff is selected strictly on <strong>5-fold OOF validation (<code>X_train</code>, 5,634 rows)</strong> — never on test labels. Both <code>0.32</code> and the OOF cutoff are then scored on untouched <code>X_test</code> (1,409 rows).</p></div>
+          <div><div class="doc-qa-label">What the result means</div><p>Under default assumptions ($30 total cost, 25% success, 12 mo CLV), break-even precision is ~{{ roi.breakeven_precision_pct }}%. OOF selects <strong>{{ roi.recommended_threshold|floatformat:2 }}</strong> (est. test profit {{ roi_opt_profit_fmt }} vs {{ roi_curr_profit_fmt }} at 0.32).</p></div>
+        </div>
+        <pre><code>CLV_i               = MonthlyCharges_i × Remaining Tenure
+Campaign Cost       = (TP + FP) × (Offer Cost + Contact Cost)  # paid once per targeted customer
+Expected Net Profit = sum_{i in TP}(CLV_i × Success Rate) − Campaign Cost</code></pre>
+        <div class="doc-note">All financial numbers are <strong>simulated estimates</strong> based on user assumptions — not actual revenue or proven retention savings.</div>
+      </article>
+
+      <article class="doc-article" id="sec-lift-gains" data-group="Business Intelligence" data-title="Lift & Cumulative Gains">
+        <div class="doc-breadcrumb">Business Intelligence</div>
+        <h1 class="doc-title">Lift &amp; Cumulative Gains</h1>
+        <p class="doc-lead">Measures how well the model concentrates actual churners into the top-ranked outreach segments (held-out test set, 1,409 rows).</p>
+        <div class="doc-table-wrap">
+          <table class="data-table table-compact">
+            <thead><tr><th>Ranked Segment</th><th class="num">Targeted</th><th class="num">% Churners Captured</th><th class="num">Group Precision</th><th class="num">Cumulative Lift</th></tr></thead>
+            <tbody>
+              <tr><td>Top 10%</td><td class="num mono">{{ lift_highlights.top_10.customers_targeted }}</td><td class="num mono"><strong>{{ lift_highlights.top_10.pct_all_churners_captured|floatformat:2 }}%</strong></td><td class="num mono">{{ lift_highlights.top_10.group_precision_pct|floatformat:2 }}%</td><td class="num mono">{{ lift_highlights.top_10.cumulative_lift|floatformat:2 }}×</td></tr>
+              <tr><td>Top 20%</td><td class="num mono">{{ lift_highlights.top_20.customers_targeted }}</td><td class="num mono"><strong>{{ lift_highlights.top_20.pct_all_churners_captured|floatformat:2 }}%</strong></td><td class="num mono">{{ lift_highlights.top_20.group_precision_pct|floatformat:2 }}%</td><td class="num mono">{{ lift_highlights.top_20.cumulative_lift|floatformat:2 }}×</td></tr>
+              <tr><td>Top 30%</td><td class="num mono">{{ lift_highlights.top_30.customers_targeted }}</td><td class="num mono"><strong>{{ lift_highlights.top_30.pct_all_churners_captured|floatformat:2 }}%</strong></td><td class="num mono">{{ lift_highlights.top_30.group_precision_pct|floatformat:2 }}%</td><td class="num mono">{{ lift_highlights.top_30.cumulative_lift|floatformat:2 }}×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Contacting only the top 20% highest-risk customers captures <strong>{{ lift_highlights.top_20.pct_all_churners_captured|floatformat:2 }}%</strong> of all actual churners — <strong>{{ lift_highlights.top_20.cumulative_lift|floatformat:2 }}×</strong> better than random targeting.</p>
+      </article>
+
+      <article class="doc-article" id="sec-drift" data-group="Business Intelligence" data-title="Data Drift Monitoring">
+        <div class="doc-breadcrumb">Business Intelligence</div>
+        <h1 class="doc-title">Data Drift Monitoring (PSI)</h1>
+        <p class="doc-lead">Built into <a href="{% url 'batch' %}">Batch Analysis</a>, comparing uploaded CSVs against the <code>X_train</code> reference baseline (5,634 rows).</p>
+        <ul>
+          <li><code>PSI &lt; 0.10</code>: <strong>Low Drift</strong> — input distribution closely matches training data.</li>
+          <li><code>0.10 ≤ PSI &lt; 0.25</code>: <strong>Moderate Drift</strong> — inspect shifted features.</li>
+          <li><code>PSI ≥ 0.25</code>: <strong>High Drift</strong> — substantial input shift; review upstream data or plan retraining check.</li>
+        </ul>
+        <p>Handles numeric quantile bins, categorical shares, missing values, and unseen categories safely via epsilon smoothing (<code>1e-4</code>), and flags small batches (&lt; 100 rows).</p>
+        <div class="doc-note teal"><strong>Data Drift vs Concept Drift:</strong> PSI only measures shifts in <em>input</em> distributions. It does not prove accuracy dropped — concept drift requires future ground-truth <code>Churn</code> labels.</div>
+      </article>
+
+      <article class="doc-article" id="sec-uplift" data-group="Business Intelligence" data-title="Experimental Uplift Modeling">
+        <div class="doc-breadcrumb">Business Intelligence</div>
+        <h1 class="doc-title">Experimental Uplift Modeling</h1>
+        <p class="doc-lead">A reproducible <strong>SIMULATED</strong> T-Learner experiment in <a href="{% url 'retention' %}">Retention Insights</a> illustrating causal uplift concepts.</p>
+        <div class="doc-note"><strong>Simulation Notice:</strong> IBM Telco contains no real randomized retention treatment records. Treatment assignments and heterogeneous effects were synthetically generated (<code>seed=42</code>). Do not interpret simulated CATE values as real causal evidence.</div>
+        <p>Two separate Logistic Regression pipelines estimate <code>CATE(x) = P(stay | T=1, x) − P(stay | T=0, x)</code> on a stratified 70/30 split ({{ uplift.train_rows }} train / {{ uplift.test_rows }} test): Estimated ATE <strong>{{ uplift.metrics.estimated_ate_pct }}%</strong> vs Observed Test ATE <strong>{{ uplift.metrics.observed_test_ate_pct }}%</strong>, correlation with true simulated HTE <code>{{ uplift.metrics.cate_vs_true_hte_corr }}</code>.</p>
+        <div class="doc-table-wrap">
+          <table class="data-table table-compact">
+            <thead><tr><th>Simulated Quadrant</th><th class="num">Test Count</th><th class="num">Share</th><th class="num">Avg Est. CATE</th></tr></thead>
+            <tbody>
+              {% for g in uplift.groups %}
+              <tr><td>{{ g.group }}</td><td class="num mono">{{ g.count }}</td><td class="num mono">{{ g.share_pct }}%</td><td class="num mono">{{ g.avg_est_cate_pct }} pp</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- APPLICATION ARCHITECTURE -->
+      <article class="doc-article" id="sec-architecture" data-group="Application Architecture" data-title="System Architecture">
+        <div class="doc-breadcrumb">Application Architecture</div>
+        <h1 class="doc-title">System Architecture</h1>
+        <p class="doc-lead">Offline ML scripts feed a cached Django + DRF inference service and vanilla JavaScript frontend.</p>
+        <div class="doc-diagram-box">
+          <svg viewBox="0 0 760 116" width="100%" style="min-width:580px;display:block;" role="img" aria-label="Backend architecture diagram">
+            <rect x="10" y="34" width="132" height="48" rx="8" fill="#172631" stroke="#16B8A6"/>
+            <text x="76" y="55" fill="#E8EDF2" font-size="11" font-weight="600" text-anchor="middle">Browser UI</text>
+            <text x="76" y="70" fill="#91A0AE" font-size="9" text-anchor="middle">HTML / CSS / JS / Chart.js</text>
+            <line x1="142" y1="58" x2="174" y2="58" stroke="#16B8A6" stroke-width="2"/>
+            <rect x="174" y="34" width="140" height="48" rx="8" fill="#172631" stroke="#D4AF70"/>
+            <text x="244" y="55" fill="#E8EDF2" font-size="11" font-weight="600" text-anchor="middle">Django / DRF</text>
+            <text x="244" y="70" fill="#91A0AE" font-size="9" text-anchor="middle">views.py &amp; api_views.py</text>
+            <line x1="314" y1="58" x2="346" y2="58" stroke="#16B8A6" stroke-width="2"/>
+            <rect x="346" y="34" width="180" height="48" rx="8" fill="#172631" stroke="#16B8A6"/>
+            <text x="436" y="55" fill="#E8EDF2" font-size="11" font-weight="600" text-anchor="middle">Service Layer</text>
+            <text x="436" y="70" fill="#91A0AE" font-size="9" text-anchor="middle">analytics, batch, roi, explain</text>
+            <line x1="526" y1="58" x2="558" y2="58" stroke="#16B8A6" stroke-width="2"/>
+            <rect x="558" y="16" width="190" height="36" rx="7" fill="#172631" stroke="#42B883"/>
+            <text x="653" y="38" fill="#E8EDF2" font-size="10.2" font-weight="600" text-anchor="middle">Cached Pipeline &amp; JSON</text>
+            <rect x="558" y="64" width="190" height="36" rx="7" fill="#172631" stroke="#5AA9E6"/>
+            <text x="653" y="86" fill="#E8EDF2" font-size="10.2" font-weight="600" text-anchor="middle">SQLite (Metadata Only)</text>
+          </svg>
+        </div>
+        <p><code>model_loader.py</code> loads <code>best_churn_model.pkl</code> once at startup rather than on every request. Prediction history stores minimal non-sensitive metadata (no full raw payloads).</p>
+      </article>
+
+      <article class="doc-article" id="sec-backend-apis" data-group="Application Architecture" data-title="Backend & APIs">
+        <div class="doc-breadcrumb">Application Architecture</div>
+        <h1 class="doc-title">Backend &amp; APIs</h1>
+        <p class="doc-lead">REST endpoints implemented with Django REST Framework serializers and modular services under <code>backend/predictor/services/</code>.</p>
+        <div class="doc-table-wrap">
+          <table class="data-table table-compact">
+            <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">GET</td><td class="mono">/health/</td><td>Service health, active model version &amp; dataset row count</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/analytics/overview/</td><td>Filtered dashboard KPIs and chart data</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/customers/</td><td>Paginated, searchable, sortable customer explorer</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/customers/&lt;id&gt;/</td><td>Customer profile, live score, SHAP &amp; retention</td></tr>
+              <tr><td class="mono">POST</td><td class="mono">/api/predict/ (or /predict/)</td><td>19-feature individual prediction + SQLite log</td></tr>
+              <tr><td class="mono">POST</td><td class="mono">/api/batch/predict/</td><td>CSV scoring + row validation errors + PSI drift report</td></tr>
+              <tr><td class="mono">POST</td><td class="mono">/api/batch/drift/</td><td>Standalone CSV PSI drift report</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/batch/template/</td><td>Download sample CSV template</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/models/performance/</td><td>5-model CV &amp; test metrics, ROC/PR curves, thresholds</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/models/calibration/</td><td>Raw vs Platt vs Isotonic Brier &amp; reliability bins</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/models/lift/</td><td>Top 10/20/30% lift &amp; cumulative gains deciles</td></tr>
+              <tr><td class="mono">GET/POST</td><td class="mono">/api/models/roi/</td><td>OOF-selected ROI threshold sweep + untouched test metrics</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/explainability/</td><td>Global SHAP importance &amp; summary scatter points</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/segments/</td><td>K-Means diagnostics &amp; 4 cluster profiles</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/retention/</td><td>Prioritized rule-based retention queue</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/retention/uplift/</td><td>Simulated T-Learner uplift summary</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/history/</td><td>SQLite prediction audit log &amp; CSV export</td></tr>
+              <tr><td class="mono">GET</td><td class="mono">/api/settings/</td><td>Model metadata, risk cutoffs &amp; dataset report</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="doc-article" id="sec-frontend" data-group="Application Architecture" data-title="Frontend & Features">
+        <div class="doc-breadcrumb">Application Architecture</div>
+        <h1 class="doc-title">Frontend Architecture &amp; Pages</h1>
+        <p class="doc-lead">Django templates with a shared dark navy/charcoal/teal/brass design system, modular vanilla JS, and locally bundled Chart.js 4.4.3.</p>
+        <ul>
+          <li><strong>Overview (<code>/</code>):</strong> Historical vs predicted KPIs, live filters, and 8 interactive charts.</li>
+          <li><strong>Customers (<code>/customers/</code>):</strong> Balanced filter grid, sortable table, and slide-over SHAP profile drawer.</li>
+          <li><strong>Churn Prediction (<code>/predict-ui/</code>):</strong> 19-feature validated form, presets, risk gauge, SHAP chart, and actions.</li>
+          <li><strong>Batch Analysis (<code>/batch/</code>):</strong> Drag-and-drop CSV scoring, validation report, CSV export, and PSI drift comparison.</li>
+          <li><strong>Risk Intelligence (<code>/risk-intelligence/</code>):</strong> Global SHAP bar, summary plot, cohort stats, and individual lookup.</li>
+          <li><strong>Customer Segments (<code>/segments/</code>):</strong> Elbow/Silhouette diagnostics, cluster scatter plot, and 4 segment cards.</li>
+          <li><strong>Model Performance (<code>/models/</code>):</strong> Benchmark table, ROC/PR curves, threshold explorer, calibration, lift, and ROI simulator.</li>
+          <li><strong>Retention Insights (<code>/retention/</code>):</strong> Compact rule-based action queue with drawer + simulated uplift section.</li>
+          <li><strong>Prediction History (<code>/history/</code>):</strong> Searchable SQLite audit log with detail modal and CSV export.</li>
+          <li><strong>Settings (<code>/settings/</code>):</strong> Active artifact info, risk tier config, dataset checks, limitations &amp; health ping.</li>
+        </ul>
+      </article>
+
+      <article class="doc-article" id="sec-structure" data-group="Application Architecture" data-title="Project Structure">
+        <div class="doc-breadcrumb">Application Architecture</div>
+        <h1 class="doc-title">Project Structure</h1>
+        <pre><code>ClientPulse/
+├── artifacts/               # Generated evaluation, baseline, uplift JSONs
+├── backend/
+│   ├── backend/             # settings.py, urls.py, wsgi.py, asgi.py
+│   ├── predictor/
+│   │   ├── services/        # analytics, data, batch, explain, retention, roi
+│   │   ├── static/          # css/, js/, vendor/chart.umd.min.js
+│   │   └── templates/       # base.html + pages/ (all 11 routes)
+│   └── gunicorn.conf.py
+├── data/telco_churn.csv     # Original IBM Telco dataset (untouched)
+├── docs/screenshots/        # Captured application screenshots
+├── src/                     # data_utils, preprocess, train, evaluate,
+│                            # explainability, clustering, advanced_ml,
+│                            # drift, uplift_model, save_model, main
+├── best_churn_model.pkl     # Serialized XGBoost Pipeline (v2.0.0)
+├── build.sh / render.yaml   # Render deployment configuration
+└── requirements.txt / .env.example / LICENSE</code></pre>
+      </article>
+
+      <!-- OPERATIONS -->
+      <article class="doc-article" id="sec-setup" data-group="Operations" data-title="Installation & Setup">
+        <div class="doc-breadcrumb">Operations</div>
+        <h1 class="doc-title">Installation &amp; Local Execution</h1>
+        <p class="doc-lead">Windows PowerShell commands to run ClientPulse locally from the project root.</p>
+        <pre><code>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python backend\manage.py migrate
+python backend\manage.py runserver 127.0.0.1:8000</code></pre>
+        <p>Optional ML artifact regeneration:</p>
+        <pre><code>.\.venv\Scripts\python.exe -u src\main.py
+.\.venv\Scripts\python.exe -u src\advanced_ml.py
+.\.venv\Scripts\python.exe -u src\uplift_model.py</code></pre>
+      </article>
+
+      <article class="doc-article" id="sec-testing" data-group="Operations" data-title="Testing">
+        <div class="doc-breadcrumb">Operations</div>
+        <h1 class="doc-title">Testing</h1>
+        <p class="doc-lead">Automated Django and ML tests verify preprocessing, API contracts, drift checks, ROI leakage prevention, and page rendering.</p>
+        <pre><code>.\.venv\Scripts\python.exe backend\manage.py check
+.\.venv\Scripts\python.exe backend\manage.py test predictor</code></pre>
+        <p>Key test groups in <code>backend/predictor/tests.py</code>:</p>
+        <ul>
+          <li><strong>ML &amp; Data:</strong> Schema integrity, 11 missing <code>TotalCharges</code> coercion, stratified split, leakage-free preprocessor, target-free K-Means alignment.</li>
+          <li><strong>APIs &amp; Persistence:</strong> Individual predictions logged to SQLite, mixed valid/invalid batch CSV handling, model-offline <code>503</code>, PSI drift unseen categories.</li>
+          <li><strong>ROI Correctness:</strong> Verifies exact formula identities, budget caps, <code>0.32</code> preservation, and synthetic proof that threshold selection never uses held-out test labels.</li>
+        </ul>
+      </article>
+
+      <article class="doc-article" id="sec-deployment" data-group="Operations" data-title="Deployment">
+        <div class="doc-breadcrumb">Operations</div>
+        <h1 class="doc-title">Deployment Configuration (Render)</h1>
+        <p class="doc-lead">Blueprint configuration is ready in <code>render.yaml</code> and <code>build.sh</code>. Deployment is not executed automatically.</p>
+        <ul>
+          <li><strong>Build:</strong> Installs <code>requirements.txt</code>, verifies <code>best_churn_model.pkl</code> (Git LFS) and <code>artifacts/*.json</code>, runs <code>collectstatic</code> (WhiteNoise), and applies migrations.</li>
+          <li><strong>Start:</strong> <code>gunicorn backend.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --timeout 120 --preload</code></li>
+          <li><strong>Health probe:</strong> <code>/health/</code>.</li>
+          <li><strong>Environment variables:</strong> <code>DEBUG=False</code>, <code>DJANGO_SECRET_KEY</code>, <code>ALLOWED_HOSTS</code>, <code>MODEL_PATH</code>, <code>DATASET_PATH</code>, <code>ARTIFACTS_DIR</code>, <code>RISK_LOW_MAX</code> (0.35), <code>RISK_MEDIUM_MAX</code> (0.65).</li>
+        </ul>
+      </article>
+
+      <article class="doc-article" id="sec-limitations" data-group="Operations" data-title="Limitations & Future Scope">
+        <div class="doc-breadcrumb">Operations</div>
+        <h1 class="doc-title">Limitations &amp; Future Scope</h1>
+        <ul>
+          <li><strong>Static historical snapshot:</strong> 7,043 past records without live streaming or timestamps.</li>
+          <li><strong>No real campaign outcomes:</strong> ROI figures are simulated planning estimates; retention suggestions are rule-based guidance for human review.</li>
+          <li><strong>Simulated uplift:</strong> T-Learner results use synthetic treatment assignments and do not establish causal proof on IBM Telco.</li>
+          <li><strong>Input drift only:</strong> PSI monitors feature shifts; measuring true accuracy decay (concept drift) requires future labeled churn outcomes.</li>
+          <li><strong>Future scope:</strong> Real A/B campaign logs, PostgreSQL for multi-worker hosting, pinned deployment requirements, and scheduled retraining workflows.</li>
+        </ul>
+      </article>
+
+      <!-- Prev / Next Pager -->
+      <div class="doc-pager" id="docPager">
+        <button type="button" class="doc-pager-btn prev" id="docPrevBtn" style="visibility:hidden;">
+          <span class="doc-pager-dir">← Previous</span>
+          <span class="doc-pager-title" id="docPrevTitle">—</span>
+        </button>
+        <button type="button" class="doc-pager-btn next" id="docNextBtn">
+          <span class="doc-pager-dir">Next →</span>
+          <span class="doc-pager-title" id="docNextTitle">Project Overview</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- C. Optional Right Context Rail (Desktop >= 1280px) -->
+    <aside class="doc-rail" aria-label="On this page">
+      <div class="doc-rail-section" id="railTocWrap" style="display:none;">
+        <div class="doc-rail-heading">On This Page</div>
+        <div class="doc-rail-list" id="railTocList"></div>
+      </div>
+
+      <div class="doc-rail-section">
+        <div class="doc-rail-heading">Verified Metrics</div>
+        <div class="doc-rail-kv"><span>Dataset</span><strong>7,043</strong></div>
+        <div class="doc-rail-kv"><span>Train / Test</span><strong>5,634 / 1,409</strong></div>
+        <div class="doc-rail-kv"><span>Model</span><strong>XGBoost</strong></div>
+        <div class="doc-rail-kv"><span>Test ROC-AUC</span><strong>0.8472</strong></div>
+        <div class="doc-rail-kv"><span>Test PR-AUC</span><strong>0.6630</strong></div>
+        <div class="doc-rail-kv"><span>Test Recall</span><strong>0.7540</strong></div>
+        <div class="doc-rail-kv"><span>Test F1</span><strong>0.6373</strong></div>
+        <div class="doc-rail-kv"><span>Op. Cutoff</span><strong>0.32</strong></div>
+        <div class="doc-rail-kv"><span>OOF ROI Cutoff</span><strong>0.15</strong></div>
+      </div>
+
+      <div class="doc-rail-section">
+        <div class="doc-rail-heading">Quick Links</div>
+        <div class="doc-rail-list">
+          <a href="{% url 'home' %}" class="doc-rail-link">Overview Dashboard</a>
+          <a href="{% url 'predict_ui' %}" class="doc-rail-link">Churn Prediction</a>
+          <a href="{% url 'models' %}" class="doc-rail-link">Model Performance Lab</a>
+          <a href="{% url 'batch' %}" class="doc-rail-link">Batch &amp; Drift Analysis</a>
+          <a href="{% url 'retention' %}" class="doc-rail-link">Retention &amp; Uplift</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="{% static 'js/guide.js' %}"></script>
+</body>
+</html>

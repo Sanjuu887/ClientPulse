@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="intro-strip">
+  <p class="intro-text">
+    <strong>Customer churn</strong> happens when subscribers cancel their service.
+    ClientPulse helps you understand customer behaviour, identify potential churn risks before customers leave,
+    and discover where your retention team should focus.
+  </p>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span class="badge badge-gold">Historical Labels &ne; Model Risk</span>
+    <a href="{% url 'guide' %}" class="btn btn-primary btn-sm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Explore Complete Project Guide
+    </a>
+  </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="filter-bar" id="overviewFilters">
+  <div class="filter-group">
+    <label class="field-label" for="fContract">Contract Type</label>
+    <select id="fContract" class="form-control"><option value="all">All Contracts</option></select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="fInternet">Internet Service</label>
+    <select id="fInternet" class="form-control"><option value="all">All Services</option></select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="fPayment">Payment Method</label>
+    <select id="fPayment" class="form-control"><option value="all">All Methods</option></select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="fTenure">Tenure Band</label>
+    <select id="fTenure" class="form-control"><option value="all">All Tenures</option></select>
+  </div>
+  <div class="filter-group compact">
+    <button type="button" id="resetOverviewFilters" class="btn btn-secondary">Reset</button>
+  </div>
+</div>
+
+<!-- Primary KPI Row -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Customers</div>
+    <div class="kpi-value" id="kpiTotal">—</div>
+    <div class="kpi-foot" id="kpiAvgTenure">Average subscription length: —</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Historical Churn Rate</div>
+    <div class="kpi-value danger" id="kpiChurnRate">—</div>
+    <div class="kpi-foot" id="kpiChurnedCount">Customers who actually cancelled in the historical dataset.</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Historical Retention Rate</div>
+    <div class="kpi-value success" id="kpiRetentionRate">—</div>
+    <div class="kpi-foot" id="kpiRetainedCount">Customers who stayed in the historical dataset.</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Model High-Risk Customers</div>
+    <div class="kpi-value gold" id="kpiHighRisk">—</div>
+    <div class="kpi-foot" id="kpiHighRiskShare">Customers currently classified as high risk by the trained model.</div>
+  </div>
+</div>
+
+<!-- Secondary KPI Row -->
+<div class="kpi-grid kpi-grid-3">
+  <div class="kpi-card">
+    <div class="kpi-label">Est. High-Risk Monthly Charges</div>
+    <div class="kpi-value gold" id="kpiHighRiskCharges">—</div>
+    <div class="kpi-foot">Combined monthly charges of customers flagged as high risk. Not guaranteed lost revenue.</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg Monthly Charges</div>
+    <div class="kpi-value accent" id="kpiAvgCharges">—</div>
+    <div class="kpi-foot" id="kpiTotalCharges">Cohort monthly billing total: —</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Model Risk Breakdown</div>
+    <div class="kpi-value" style="font-size:19px;padding-top:4px;" id="kpiRiskSplit">—</div>
+    <div class="kpi-foot">Predicted tiers: <span style="color:var(--success)">Low (&lt;35%)</span> / <span style="color:var(--warning)">Medium (35–64%)</span> / <span style="color:var(--danger)">High (&ge;65%)</span></div>
+  </div>
+</div>
+
+<!-- Charts Row 1 -->
+<div class="grid-asymmetric">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Historical Churn by Contract Type</h3>
+        <p class="panel-subtitle">Compares retained and churned customer counts with the actual churn rate (%) for each contract length.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartContract"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Historical Outcomes vs Predicted Risk</h3>
+        <p class="panel-subtitle">Actual past churn labels (left) compared separately to current model risk tiers (right).</p>
+      </div>
+    </div>
+    <div class="grid-2" style="margin:0;gap:0;">
+      <div class="chart-container short" style="padding:12px;"><canvas id="chartChurnDist"></canvas></div>
+      <div class="chart-container short" style="padding:12px;"><canvas id="chartRiskDist"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row 2 -->
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Churn Rate by Tenure Band</h3>
+        <p class="panel-subtitle">Shows how churn changes as customers stay longer with the provider.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartTenureBand"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Churn Rate by Payment Method</h3>
+        <p class="panel-subtitle">Highlights billing methods associated with higher historical cancellation rates.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartPayment"></canvas></div>
+  </div>
+</div>
+
+<!-- Charts Row 3 -->
+<div class="grid-3">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Churn by Internet Service</h3>
+        <p class="panel-subtitle">Actual churn percentage across Fiber optic, DSL, and no-internet plans.</p>
+      </div>
+    </div>
+    <div class="chart-container short"><canvas id="chartInternet"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Monthly Charges Distribution</h3>
+        <p class="panel-subtitle">Shows how retained and churned customers are spread across price tiers.</p>
+      </div>
+    </div>
+    <div class="chart-container short"><canvas id="chartMonthlyHist"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Customer Tenure Distribution</h3>
+        <p class="panel-subtitle">Number of customers by how many months they have been subscribed.</p>
+      </div>
+    </div>
+    <div class="chart-container short"><canvas id="chartTenureHist"></canvas></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/overview.js' %}"></script>
+{% endblock %}
+

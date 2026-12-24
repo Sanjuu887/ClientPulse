@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="intro-strip">
+  <p class="intro-text">
+    <strong>Global explanation:</strong> shows which customer characteristics generally influence churn predictions across the evaluated customers.
+    <strong>Individual explanation:</strong> shows which factors pushed a single customer's risk higher (positive) or lower (negative).
+  </p>
+  <span class="badge badge-teal" id="expMethodBadge">SHAP</span>
+</div>
+
+<!-- Global Feature Importance & SHAP Summary -->
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Global Feature Importance</h3>
+        <p class="panel-subtitle">Which customer characteristics have the strongest overall influence on churn predictions.</p>
+      </div>
+    </div>
+    <div class="chart-container tall"><canvas id="chartGlobalImportance"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">SHAP Summary Plot (Top 10 Features)</h3>
+        <p class="panel-subtitle" id="expMethodText">Loading explanation method…</p>
+      </div>
+    </div>
+    <div class="chart-container tall"><canvas id="chartShapSummary"></canvas></div>
+  </div>
+</div>
+
+<!-- Churn vs Retained Comparison + Cohort Analysis -->
+<div class="grid-asymmetric">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Churned vs Retained Feature Comparison</h3>
+        <p class="panel-subtitle">Historical dataset averages distinguishing departing from retained customers</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Factor</th>
+            <th class="num">Churned (Yes)</th>
+            <th class="num">Retained (No)</th>
+            <th class="num">Difference</th>
+          </tr>
+        </thead>
+        <tbody id="factorComparisonTbody">
+          <tr><td colspan="4" class="loading-state">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">High-Risk vs Low-Risk Cohort Profile</h3>
+        <p class="panel-subtitle">Model-scored risk group characteristics</p>
+      </div>
+    </div>
+    <div class="panel-pad" id="cohortComparisonBody">
+      <div class="loading-state">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Individual Customer Explainer -->
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Individual Customer Explanation Inspector</h3>
+      <p class="panel-subtitle">Select a high-risk customer or enter any IBM Telco Customer ID to inspect feature attributions</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <select id="expCustomerSelect" class="form-control" style="width:220px;">
+        <option value="">Pick top high-risk customer…</option>
+      </select>
+      <input type="text" id="expCustomerInput" class="form-control" placeholder="Customer ID…" style="width:150px;">
+      <button type="button" id="expLookupBtn" class="btn btn-primary btn-sm">Explain</button>
+    </div>
+  </div>
+  <div class="panel-pad" id="expCustomerOutput">
+    <div class="empty-state">Select a customer above to inspect features increasing and decreasing churn risk.</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/risk_intelligence.js' %}"></script>
+{% endblock %}

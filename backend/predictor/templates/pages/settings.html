@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="intro-strip">
+  <p class="intro-text">
+    Inspect the active model version, risk tier thresholds, dataset quality checks, and known limitations.
+    Changes to risk cutoffs are controlled through environment variables so deployments stay reproducible.
+  </p>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Active ML Model Artifact</h3>
+        <p class="panel-subtitle">Loaded once at Django startup as a cached Pipeline</p>
+      </div>
+      <span class="badge badge-teal" id="sHealthBadge">Checking…</span>
+    </div>
+    <div class="panel-pad" id="sModelMetaBody">
+      <div class="loading-state">Loading model metadata…</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Risk Tier &amp; Batch Configuration</h3>
+        <p class="panel-subtitle">Configurable via environment variables in Django settings</p>
+      </div>
+    </div>
+    <div class="panel-pad" id="sConfigBody">
+      <div class="loading-state">Loading configuration…</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Dataset Quality Report</h3>
+        <p class="panel-subtitle">Validated dynamically on IBM Telco raw CSV (never modified)</p>
+      </div>
+    </div>
+    <div class="panel-pad" id="sDatasetBody">
+      <div class="loading-state">Loading dataset report…</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Methodological Limitations &amp; Notes</h3>
+        <p class="panel-subtitle">Transparency for stakeholders and reviewers</p>
+      </div>
+    </div>
+    <div class="panel-pad">
+      <ul class="action-list" id="sLimitationsList"></ul>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="sCheckHealthBtn" class="btn btn-secondary btn-sm">Ping /health/</button>
+        <a href="{% url 'models' %}" class="btn btn-ghost btn-sm">Open Model Lab</a>
+        <a href="{% url 'api_settings' %}" target="_blank" class="btn btn-ghost btn-sm">View JSON API</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/settings.js' %}"></script>
+{% endblock %}

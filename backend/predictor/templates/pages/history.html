@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="intro-strip">
+  <p class="intro-text">
+    Review past individual and batch churn predictions saved in SQLite.
+    Only non-sensitive prediction metadata and results are stored — complete raw customer payloads are not saved.
+  </p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Logged Predictions</div>
+    <div class="kpi-value" id="hTotal">—</div>
+    <div class="kpi-foot">Persisted in SQLite database</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Individual Requests</div>
+    <div class="kpi-value accent" id="hIndividual">—</div>
+    <div class="kpi-foot">From Prediction Workspace / API</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Batch Records</div>
+    <div class="kpi-value gold" id="hBatch">—</div>
+    <div class="kpi-foot">From uploaded CSV analyses</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">High-Risk Flagged</div>
+    <div class="kpi-value danger" id="hHigh">—</div>
+    <div class="kpi-foot">Across all logged requests</div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-group wide">
+    <label class="field-label" for="hSearch">Search Customer ID, Prediction ID, or Request ID</label>
+    <input type="text" id="hSearch" class="form-control" placeholder="Search ID…">
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="hType">Prediction Type</label>
+    <select id="hType" class="form-control">
+      <option value="all">All Types</option>
+      <option value="individual">Individual</option>
+      <option value="batch">Batch</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="hRisk">Risk Category</label>
+    <select id="hRisk" class="form-control">
+      <option value="all">All Tiers</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="hPred">Predicted Churn</label>
+    <select id="hPred" class="form-control">
+      <option value="all">All</option>
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+  </div>
+  <div class="filter-group compact">
+    <button type="button" id="hExportBtn" class="btn btn-secondary">Export CSV</button>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Prediction Audit Log</h3>
+      <p class="panel-subtitle" id="hCountLabel">Minimal non-sensitive metadata stored (no raw customer payloads)</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="sortable" data-sort="created_at">Timestamp (UTC)</th>
+          <th>Prediction ID</th>
+          <th class="sortable" data-sort="customer_id">Customer ID</th>
+          <th class="sortable" data-sort="prediction_type">Type</th>
+          <th class="sortable num" data-sort="churn_probability">Probability</th>
+          <th>Class</th>
+          <th class="sortable" data-sort="risk_category">Risk</th>
+          <th>Model</th>
+        </tr>
+      </thead>
+      <tbody id="historyTbody">
+        <tr><td colspan="8" class="loading-state">Loading prediction history…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    <span id="hRangeLabel">—</span>
+    <div class="pagination" id="hPagination"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/history.js' %}"></script>
+{% endblock %}

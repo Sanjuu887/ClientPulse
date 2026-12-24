@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ page_title }}{% endblock %} — ClientPulse</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101820'/%3E%3Cpath d='M4 17h4.5l3-8 5 14 3.2-9 2.3 3H28' fill='none' stroke='%2316B8A6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='17' r='2.2' fill='%23D4AF70'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/clientpulse.css' %}">
+  <script src="{% static 'vendor/chart.umd.min.js' %}"></script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <a href="{% url 'home' %}" class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 13h3.2l2.3-6 4 11 2.5-7 1.8 2H21" stroke="#16B8A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19" cy="13" r="1.7" fill="#D4AF70"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ClientPulse</span>
+          <span class="brand-tagline">Churn &amp; Retention Intel</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Analytics</div>
+        <a href="{% url 'home' %}" class="nav-item {% if active_page == 'overview' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="{% url 'customers' %}" class="nav-item {% if active_page == 'customers' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Customers
+        </a>
+
+        <div class="nav-section-label">Predictions</div>
+        <a href="{% url 'predict_ui' %}" class="nav-item {% if active_page == 'predict' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Churn Prediction
+        </a>
+        <a href="{% url 'batch' %}" class="nav-item {% if active_page == 'batch' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>
+          Batch Analysis
+        </a>
+
+        <div class="nav-section-label">Intelligence</div>
+        <a href="{% url 'risk_intelligence' %}" class="nav-item {% if active_page == 'risk' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          Risk Intelligence
+        </a>
+        <a href="{% url 'segments' %}" class="nav-item {% if active_page == 'segments' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="7.5" cy="7.5" r="3.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="17" r="4"/></svg>
+          Customer Segments
+        </a>
+        <a href="{% url 'models' %}" class="nav-item {% if active_page == 'models' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 3 5-7"/></svg>
+          Model Performance
+        </a>
+        <a href="{% url 'retention' %}" class="nav-item {% if active_page == 'retention' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Retention Insights
+        </a>
+
+        <div class="nav-section-label">Operations</div>
+        <a href="{% url 'history' %}" class="nav-item {% if active_page == 'history' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Prediction History
+        </a>
+        <a href="{% url 'settings' %}" class="nav-item {% if active_page == 'settings' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <div class="nav-section-label">Documentation</div>
+        <a href="{% url 'guide' %}" class="nav-item {% if active_page == 'guide' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Project Guide
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="model-status-card">
+          <span class="status-dot {% if not model_loaded %}degraded{% endif %}"></span>
+          <div class="status-meta">
+            <div class="status-title">{% if model_loaded %}{{ model_name }}{% else %}Model Offline{% endif %}</div>
+            <div class="status-sub">{% if model_loaded %}Active Pipeline v{{ model_version }}{% else %}Check /health/{% endif %}</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-heading">{{ page_title }}</h1>
+            <p class="page-subtitle">{{ page_subtitle }}</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="dataset-pill">IBM Telco • Historical Snapshot</span>
+          <a href="{% url 'predict_ui' %}" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Predict Churn</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="content-area">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Slide-over Drawer (Customer Profiles, etc.) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="globalDrawer" aria-label="Detail panel">
+    <div class="drawer-header">
+      <h2 class="panel-title" id="drawerTitle">Details</h2>
+      <button type="button" class="btn btn-ghost btn-sm" id="drawerClose">Close</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Global Modal -->
+  <div class="modal-backdrop" id="globalModal">
+    <div class="modal-box">
+      <div class="drawer-header">
+        <h2 class="panel-title" id="modalTitle">Details</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="modalClose">Close</button>
+      </div>
+      <div class="panel-pad" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="{% static 'js/core.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

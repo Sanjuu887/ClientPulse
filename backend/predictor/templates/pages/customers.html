@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="intro-strip">
+  <p class="intro-text">
+    Browse actual customer records from the IBM Telco dataset alongside each customer's model-predicted risk score.
+    <strong>Historical</strong> shows whether the customer actually left; <strong>Predicted Risk</strong> is the model's current estimate — never treat them as the same measurement.
+  </p>
+</div>
+
+<div class="filter-bar filter-grid-balanced">
+  <div class="filter-group span-2">
+    <label class="field-label" for="cSearch">Search Customer ID or Service</label>
+    <input type="text" id="cSearch" class="form-control" placeholder="e.g. 7590-VHVEG or Fiber optic">
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="cContract">Contract</label>
+    <select id="cContract" class="form-control"><option value="all">All</option></select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="cPayment">Payment Method</label>
+    <select id="cPayment" class="form-control"><option value="all">All</option></select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="cTenure">Tenure Band</label>
+    <select id="cTenure" class="form-control"><option value="all">All</option></select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="cChurn">Actual (Historical)</label>
+    <select id="cChurn" class="form-control">
+      <option value="all">All</option>
+      <option value="Yes">Churned (Yes)</option>
+      <option value="No">Retained (No)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="cRisk">Predicted Risk</label>
+    <select id="cRisk" class="form-control">
+      <option value="all">All</option>
+      <option value="High">High Risk</option>
+      <option value="Medium">Medium Risk</option>
+      <option value="Low">Low Risk</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="cMinCharge">Min Monthly ($)</label>
+    <input type="number" id="cMinCharge" class="form-control" placeholder="0" min="0">
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="cMaxCharge">Max Monthly ($)</label>
+    <input type="number" id="cMaxCharge" class="form-control" placeholder="120" min="0">
+  </div>
+  <div class="filter-group" style="justify-content:flex-end;">
+    <button type="button" id="cReset" class="btn btn-secondary" style="width:100%;">Reset Filters</button>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Customer Records</h3>
+      <p class="panel-subtitle" id="cCountLabel">Loading IBM Telco records…</p>
+    </div>
+    <span class="badge badge-muted">Click any row for full profile &amp; explanation</span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table table-customers">
+      <thead>
+        <tr>
+          <th class="sortable" data-sort="customer_id">Customer ID</th>
+          <th>Demographics</th>
+          <th class="sortable num" data-sort="tenure">Tenure</th>
+          <th>Services</th>
+          <th class="sortable" data-sort="contract">Contract</th>
+          <th>Payment Method</th>
+          <th class="sortable num" data-sort="monthly_charges">Monthly</th>
+          <th class="sortable num" data-sort="total_charges">Total</th>
+          <th class="sortable" data-sort="historical_churn">Actual (Hist.)</th>
+          <th class="sortable num" data-sort="risk_probability">Pred. Risk</th>
+        </tr>
+      </thead>
+      <tbody id="customersTbody">
+        <tr><td colspan="10" class="loading-state"><div class="spinner"></div>Loading customers…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    <span id="cRangeLabel">—</span>
+    <div class="pagination" id="cPagination"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/customers.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="intro-strip">
+  <p class="intro-text">
+    Upload a CSV file containing customer records to generate churn probabilities and risk tiers for multiple customers at once.
+    Invalid rows are never silently dropped — exact row numbers and validation messages are shown below.
+  </p>
+</div>
+
+<div class="grid-asymmetric">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Upload Customer CSV</h3>
+        <p class="panel-subtitle">Validated strictly against the active 19-feature pipeline schema (max 5 MB, 5,000 rows)</p>
+      </div>
+      <a href="{% url 'api_batch_template' %}" class="btn btn-secondary btn-sm">Download Template CSV</a>
+    </div>
+    <div class="panel-pad">
+      <div class="dropzone" id="batchDropzone">
+        <input type="file" id="batchFileInput" accept=".csv" style="display:none;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16B8A6" stroke-width="1.8" style="margin-bottom:8px;">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px;">Drop a CSV file here or click to browse</div>
+        <div class="form-hint" id="batchFileName">No file selected yet</div>
+      </div>
+
+      <div id="batchError" class="callout callout-danger" style="display:none;margin-top:14px;margin-bottom:0;"></div>
+
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button type="button" id="batchSubmitBtn" class="btn btn-primary" disabled>Run Batch Analysis</button>
+        <button type="button" id="batchDriftOnlyBtn" class="btn btn-secondary" disabled>Check Data Drift Only</button>
+        <button type="button" id="batchExportBtn" class="btn btn-secondary" style="display:none;">Export Results CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Recent Batch Jobs</h3>
+        <p class="panel-subtitle">Persisted summaries from SQLite</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th class="num">Scored</th>
+            <th class="num">Failed</th>
+            <th class="num">High Risk</th>
+          </tr>
+        </thead>
+        <tbody id="recentJobsTbody">
+          <tr><td colspan="4" class="loading-state">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Results Summary -->
+<div id="batchResultsSection" style="display:none;">
+  <div class="kpi-grid kpi-grid-5">
+    <div class="kpi-card">
+      <div class="kpi-label">Processed</div>
+      <div class="kpi-value" id="bProcessed">0</div>
+      <div class="kpi-foot" id="bFailedFoot">0 failed validation</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Predicted Churners</div>
+      <div class="kpi-value danger" id="bChurners">0</div>
+      <div class="kpi-foot">Above active threshold</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Predicted Non-Churners</div>
+      <div class="kpi-value success" id="bNonChurners">0</div>
+      <div class="kpi-foot">Below active threshold</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">High Risk</div>
+      <div class="kpi-value gold" id="bHigh">0</div>
+      <div class="kpi-foot">Top priority tier</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Medium / Low Risk</div>
+      <div class="kpi-value accent" id="bMedLow">0 / 0</div>
+      <div class="kpi-foot">Monitor &amp; standard</div>
+    </div>
+  </div>
+
+  <!-- Invalid Rows Report -->
+  <div class="panel section-spacer" id="batchInvalidPanel" style="display:none;">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Validation Errors (Not Silently Discarded)</h3>
+        <p class="panel-subtitle">Rows that failed schema, type, or business-rule validation</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>CSV Row</th><th>Customer ID</th><th>Errors</th></tr>
+        </thead>
+        <tbody id="batchInvalidTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Scored Table -->
+  <div class="panel section-spacer">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Scored Customer Results</h3>
+        <p class="panel-subtitle" id="bResultsSubtitle">—</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Row</th>
+            <th>Customer ID</th>
+            <th class="num">Tenure</th>
+            <th>Contract</th>
+            <th>Payment Method</th>
+            <th class="num">Monthly</th>
+            <th class="num">Probability</th>
+            <th>Predicted</th>
+            <th>Risk Tier</th>
+          </tr>
+        </thead>
+        <tbody id="batchResultsTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- DATA DRIFT MONITORING (PSI vs Training Baseline)                        -->
+<!-- ======================================================================= -->
+<div id="batchDriftSection" style="display:none;">
+  <div class="section-divider-header">
+    <h2>Data Drift Report (PSI vs Training Baseline)</h2>
+    <p>Compares input feature distributions in your uploaded CSV against the original training split (5,634 rows) using Population Stability Index (PSI).</p>
+  </div>
+
+  <div class="callout callout-teal">
+    <div>
+      <strong>PSI Thresholds:</strong>
+      <span class="badge badge-low">Low Drift (&lt; 0.10)</span>
+      <span class="badge badge-medium">Moderate Drift (0.10–0.24)</span>
+      <span class="badge badge-high">High Drift (&ge; 0.25)</span>
+      — Data drift checks <strong>input shifts only</strong>; it does not prove accuracy dropped (concept drift requires true future churn labels).
+    </div>
+  </div>
+
+  <div id="driftSmallSampleWarn" class="callout callout-gold" style="display:none;"></div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Overall Drift Status</div>
+      <div class="kpi-value" style="font-size:21px;padding-top:4px;" id="dOverallStatus">—</div>
+      <div class="kpi-foot" id="dBatchRowsFoot">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg / Max PSI</div>
+      <div class="kpi-value accent mono" style="font-size:21px;padding-top:4px;" id="dPsiStats">—</div>
+      <div class="kpi-foot">Across monitored input features</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Feature Breakdown</div>
+      <div class="kpi-value" style="font-size:19px;padding-top:4px;" id="dCounts">—</div>
+      <div class="kpi-foot">Low / Moderate / High drift features</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Unseen Categories</div>
+      <div class="kpi-value gold" id="dUnseen">0</div>
+      <div class="kpi-foot">Values not seen in training split</div>
+    </div>
+  </div>
+
+  <div class="grid-asymmetric">
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Feature Drift Scores</h3>
+          <p class="panel-subtitle">Click any feature row to visually compare Training vs Uploaded Batch distributions.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table table-compact">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Type</th>
+              <th class="num">PSI</th>
+              <th>Status</th>
+              <th>Training Baseline</th>
+              <th>Uploaded Batch</th>
+              <th class="num">Missing</th>
+            </tr>
+          </thead>
+          <tbody id="driftTbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title" id="driftChartTitle">Distribution Comparison</h3>
+          <p class="panel-subtitle" id="driftChartSubtitle">Select a feature row on the left to inspect its shift.</p>
+        </div>
+      </div>
+      <div class="chart-container tall"><canvas id="chartDriftCompare"></canvas></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/batch.js' %}"></script>
+{% endblock %}

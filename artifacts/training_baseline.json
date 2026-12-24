@@ -1,0 +1,407 @@
+{
+  "created_at": "2026-12-24T12:40:19Z",
+  "source": "Stratified training split (X_train)",
+  "training_rows": 5634,
+  "psi_thresholds": {
+    "low_max": 0.1,
+    "moderate_max": 0.25
+  },
+  "features": {
+    "SeniorCitizen": {
+      "feature": "SeniorCitizen",
+      "label": "Senior Citizen",
+      "type": "numeric",
+      "bin_edges": [
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "bin_labels": [
+        "\u2264 0.5",
+        "> 0.5"
+      ],
+      "proportions": [
+        0.836706,
+        0.163294
+      ],
+      "missing_proportion": 0.0,
+      "mean": 0.1633,
+      "std": 0.3697,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "tenure": {
+      "feature": "tenure",
+      "label": "Tenure (months)",
+      "type": "numeric",
+      "bin_edges": [
+        0.0,
+        2.0,
+        6.0,
+        12.0,
+        20.0,
+        29.0,
+        40.0,
+        50.0,
+        61.0,
+        69.0,
+        72.0
+      ],
+      "bin_labels": [
+        "\u2264 2",
+        "2\u20136",
+        "6\u201312",
+        "12\u201320",
+        "20\u201329",
+        "29\u201340",
+        "40\u201350",
+        "50\u201361",
+        "61\u201369",
+        "> 69"
+      ],
+      "proportions": [
+        0.121051,
+        0.086617,
+        0.100639,
+        0.099397,
+        0.096379,
+        0.103834,
+        0.092474,
+        0.107561,
+        0.097444,
+        0.094604
+      ],
+      "missing_proportion": 0.0,
+      "mean": 32.4851,
+      "std": 24.5687,
+      "min": 0.0,
+      "max": 72.0
+    },
+    "MonthlyCharges": {
+      "feature": "MonthlyCharges",
+      "label": "Monthly Charges",
+      "type": "numeric",
+      "bin_edges": [
+        18.4,
+        20.05,
+        25.1,
+        45.8,
+        59.0,
+        70.5,
+        79.3,
+        85.655,
+        94.45,
+        103.05,
+        118.75
+      ],
+      "bin_labels": [
+        "\u2264 20.05",
+        "20.05\u201325.1",
+        "25.1\u201345.8",
+        "45.8\u201359",
+        "59\u201370.5",
+        "70.5\u201379.3",
+        "79.3\u201385.655",
+        "85.655\u201394.45",
+        "94.45\u2013103.05",
+        "> 103.05"
+      ],
+      "proportions": [
+        0.100994,
+        0.100284,
+        0.099042,
+        0.099929,
+        0.100639,
+        0.099219,
+        0.099929,
+        0.101171,
+        0.099042,
+        0.099752
+      ],
+      "missing_proportion": 0.0,
+      "mean": 64.93,
+      "std": 30.1381,
+      "min": 18.4,
+      "max": 118.75
+    },
+    "TotalCharges": {
+      "feature": "TotalCharges",
+      "label": "Total Charges",
+      "type": "numeric",
+      "bin_edges": [
+        18.85,
+        84.775,
+        270.8,
+        560.725,
+        943.1,
+        1398.125,
+        2088.8,
+        3197.3,
+        4512.7,
+        5998.475,
+        8684.8
+      ],
+      "bin_labels": [
+        "\u2264 84.775",
+        "84.775\u2013270.8",
+        "270.8\u2013560.725",
+        "560.725\u2013943.1",
+        "943.1\u20131398.12",
+        "1398.12\u20132088.8",
+        "2088.8\u20133197.3",
+        "3197.3\u20134512.7",
+        "4512.7\u20135998.48",
+        "> 5998.48"
+      ],
+      "proportions": [
+        0.099929,
+        0.099929,
+        0.099752,
+        0.099929,
+        0.099752,
+        0.099929,
+        0.099752,
+        0.099929,
+        0.099752,
+        0.099929
+      ],
+      "missing_proportion": 0.00142,
+      "mean": 2302.6043,
+      "std": 2279.1732,
+      "min": 18.85,
+      "max": 8684.8
+    },
+    "gender": {
+      "feature": "gender",
+      "label": "Gender",
+      "type": "categorical",
+      "proportions": {
+        "Male": 0.50284,
+        "Female": 0.49716
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "Male",
+        "Female"
+      ]
+    },
+    "Partner": {
+      "feature": "Partner",
+      "label": "Partner",
+      "type": "categorical",
+      "proportions": {
+        "No": 0.515619,
+        "Yes": 0.484381
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "Dependents": {
+      "feature": "Dependents",
+      "label": "Dependents",
+      "type": "categorical",
+      "proportions": {
+        "No": 0.701988,
+        "Yes": 0.298012
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "PhoneService": {
+      "feature": "PhoneService",
+      "label": "Phone Service",
+      "type": "categorical",
+      "proportions": {
+        "Yes": 0.900781,
+        "No": 0.099219
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "Yes",
+        "No"
+      ]
+    },
+    "MultipleLines": {
+      "feature": "MultipleLines",
+      "label": "Multiple Lines",
+      "type": "categorical",
+      "proportions": {
+        "No": 0.476571,
+        "Yes": 0.42421,
+        "No phone service": 0.099219
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "No",
+        "Yes",
+        "No phone service"
+      ]
+    },
+    "InternetService": {
+      "feature": "InternetService",
+      "label": "Internet Service",
+      "type": "categorical",
+      "proportions": {
+        "Fiber optic": 0.440717,
+        "DSL": 0.343805,
+        "No": 0.215477
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "Fiber optic",
+        "DSL",
+        "No"
+      ]
+    },
+    "OnlineSecurity": {
+      "feature": "OnlineSecurity",
+      "label": "Online Security",
+      "type": "categorical",
+      "proportions": {
+        "No": 0.49645,
+        "Yes": 0.288072,
+        "No internet service": 0.215477
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ]
+    },
+    "OnlineBackup": {
+      "feature": "OnlineBackup",
+      "label": "Online Backup",
+      "type": "categorical",
+      "proportions": {
+        "No": 0.43344,
+        "Yes": 0.351083,
+        "No internet service": 0.215477
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ]
+    },
+    "DeviceProtection": {
+      "feature": "DeviceProtection",
+      "label": "Device Protection",
+      "type": "categorical",
+      "proportions": {
+        "No": 0.438765,
+        "Yes": 0.345758,
+        "No internet service": 0.215477
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ]
+    },
+    "TechSupport": {
+      "feature": "TechSupport",
+      "label": "Tech Support",
+      "type": "categorical",
+      "proportions": {
+        "No": 0.491835,
+        "Yes": 0.292687,
+        "No internet service": 0.215477
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ]
+    },
+    "StreamingTV": {
+      "feature": "StreamingTV",
+      "label": "Streaming TV",
+      "type": "categorical",
+      "proportions": {
+        "No": 0.395101,
+        "Yes": 0.389421,
+        "No internet service": 0.215477
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ]
+    },
+    "StreamingMovies": {
+      "feature": "StreamingMovies",
+      "label": "Streaming Movies",
+      "type": "categorical",
+      "proportions": {
+        "No": 0.393504,
+        "Yes": 0.391019,
+        "No internet service": 0.215477
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ]
+    },
+    "Contract": {
+      "feature": "Contract",
+      "label": "Contract Type",
+      "type": "categorical",
+      "proportions": {
+        "Month-to-month": 0.550586,
+        "Two year": 0.241214,
+        "One year": 0.2082
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "Month-to-month",
+        "Two year",
+        "One year"
+      ]
+    },
+    "PaperlessBilling": {
+      "feature": "PaperlessBilling",
+      "label": "Paperless Billing",
+      "type": "categorical",
+      "proportions": {
+        "Yes": 0.591232,
+        "No": 0.408768
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "Yes",
+        "No"
+      ]
+    },
+    "PaymentMethod": {
+      "feature": "PaymentMethod",
+      "label": "Payment Method",
+      "type": "categorical",
+      "proportions": {
+        "Electronic check": 0.335641,
+        "Mailed check": 0.228257,
+        "Bank transfer (automatic)": 0.220802,
+        "Credit card (automatic)": 0.2153
+      },
+      "missing_proportion": 0.0,
+      "categories": [
+        "Electronic check",
+        "Mailed check",
+        "Bank transfer (automatic)",
+        "Credit card (automatic)"
+      ]
+    }
+  }
+}

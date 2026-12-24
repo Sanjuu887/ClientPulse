@@ -1,0 +1,2827 @@
+{
+  "generated_at": "2026-12-24T11:57:56Z",
+  "is_simulated": true,
+  "simulation_disclaimer": "SIMULATED EXPERIMENT ONLY: The IBM Telco dataset has no real randomized retention campaign treatments or outcomes. Treatment assignment and heterogeneous effects were synthetically generated (seed=42) to demonstrate T-Learner uplift modeling. Never interpret these values as real causal proof.",
+  "model_architecture": "T-Learner (2 independent LogisticRegression Pipelines for T=1 and T=0)",
+  "train_rows": 4930,
+  "test_rows": 2113,
+  "metrics": {
+    "estimated_ate_pct": 5.5,
+    "observed_test_ate_pct": 5.54,
+    "cate_vs_true_hte_corr": 0.807,
+    "top_decile_observed_uplift_pct": 21.56,
+    "bottom_decile_observed_uplift_pct": -2.6
+  },
+  "assumptions": [
+    "50/50 random treatment assignment (seed=42) independent of customer attributes.",
+    "Simulated HTE bonuses: Month-to-month (+12 pp), One year (+3 pp), Two year (-2 pp).",
+    "Tenure adjustments: <=12 mo (+7 pp), 13\u201324 mo (+2 pp), >24 mo (-3 pp).",
+    "Charges/Support adjustments: Monthly >= $75 (+5 pp), <= $35 (-3 pp), No Tech Support (+4 pp / else -3 pp), No Online Security (+3 pp / else -2 pp).",
+    "Non-responsive churner penalty (modeling Lost Causes): Both Streaming TV & Movies (-14 pp), Paperless Billing (-4 pp).",
+    "True simulated effect clipped to [-8 pp, +30 pp]."
+  ],
+  "groups": [
+    {
+      "group": "Persuadables",
+      "count": 867,
+      "share_pct": 41.0,
+      "avg_est_cate_pct": 16.35,
+      "avg_control_churn_prob_pct": 43.1,
+      "avg_monthly_charges": 64.64,
+      "recommendation": "High churn risk + positive estimated treatment effect. Highest priority for retention outreach."
+    },
+    {
+      "group": "Sure Things",
+      "count": 432,
+      "share_pct": 20.4,
+      "avg_est_cate_pct": 5.34,
+      "avg_control_churn_prob_pct": 26.7,
+      "avg_monthly_charges": 60.54,
+      "recommendation": "Low churn risk and likely to stay without intervention. Avoid unnecessary discount offers."
+    },
+    {
+      "group": "Lost Causes",
+      "count": 145,
+      "share_pct": 6.9,
+      "avg_est_cate_pct": 0.67,
+      "avg_control_churn_prob_pct": 40.4,
+      "avg_monthly_charges": 84.02,
+      "recommendation": "High churn risk but low estimated treatment benefit. Focus on lower-cost or structural review."
+    },
+    {
+      "group": "Sleeping Dogs",
+      "count": 669,
+      "share_pct": 31.7,
+      "avg_est_cate_pct": -7.41,
+      "avg_control_churn_prob_pct": 20.9,
+      "avg_monthly_charges": 63.52,
+      "recommendation": "Low churn risk with slightly negative estimated uplift. Outreach may waste budget or annoy."
+    }
+  ],
+  "deciles": [
+    {
+      "decile": 1,
+      "top_pct": 10,
+      "customers": 211,
+      "mean_predicted_cate_pct": 24.84,
+      "observed_uplift_pct": 21.56,
+      "cumulative_uplift_pct": 21.56,
+      "cumulative_qini": 23.5
+    },
+    {
+      "decile": 2,
+      "top_pct": 20,
+      "customers": 212,
+      "mean_predicted_cate_pct": 18.99,
+      "observed_uplift_pct": 6.99,
+      "cumulative_uplift_pct": 13.94,
+      "cumulative_qini": 29.0
+    },
+    {
+      "decile": 3,
+      "top_pct": 30,
+      "customers": 211,
+      "mean_predicted_cate_pct": 14.61,
+      "observed_uplift_pct": 15.17,
+      "cumulative_uplift_pct": 14.21,
+      "cumulative_qini": 43.21
+    },
+    {
+      "decile": 4,
+      "top_pct": 40,
+      "customers": 211,
+      "mean_predicted_cate_pct": 10.69,
+      "observed_uplift_pct": 5.97,
+      "cumulative_uplift_pct": 12.16,
+      "cumulative_qini": 49.47
+    },
+    {
+      "decile": 5,
+      "top_pct": 50,
+      "customers": 211,
+      "mean_predicted_cate_pct": 6.8,
+      "observed_uplift_pct": 18.5,
+      "cumulative_uplift_pct": 13.42,
+      "cumulative_qini": 67.92
+    },
+    {
+      "decile": 6,
+      "top_pct": 60,
+      "customers": 212,
+      "mean_predicted_cate_pct": 3.29,
+      "observed_uplift_pct": 3.89,
+      "cumulative_uplift_pct": 12.05,
+      "cumulative_qini": 74.5
+    },
+    {
+      "decile": 7,
+      "top_pct": 70,
+      "customers": 211,
+      "mean_predicted_cate_pct": -0.43,
+      "observed_uplift_pct": -4.99,
+      "cumulative_uplift_pct": 9.66,
+      "cumulative_qini": 69.82
+    },
+    {
+      "decile": 8,
+      "top_pct": 80,
+      "customers": 211,
+      "mean_predicted_cate_pct": -3.85,
+      "observed_uplift_pct": 0.84,
+      "cumulative_uplift_pct": 8.58,
+      "cumulative_qini": 71.19
+    },
+    {
+      "decile": 9,
+      "top_pct": 90,
+      "customers": 212,
+      "mean_predicted_cate_pct": -7.25,
+      "observed_uplift_pct": -12.68,
+      "cumulative_uplift_pct": 6.45,
+      "cumulative_qini": 60.95
+    },
+    {
+      "decile": 10,
+      "top_pct": 100,
+      "customers": 211,
+      "mean_predicted_cate_pct": -12.65,
+      "observed_uplift_pct": -2.6,
+      "cumulative_uplift_pct": 5.54,
+      "cumulative_qini": 58.09
+    }
+  ],
+  "scatter_points": [
+    {
+      "customer_id": "1376-HHBDV",
+      "churn_prob_pct": 41.3,
+      "cate_pct": 21.63,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9140-CZQZZ",
+      "churn_prob_pct": 21.4,
+      "cate_pct": -3.44,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4625-EWPTF",
+      "churn_prob_pct": 46.3,
+      "cate_pct": 20.42,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2007-QVGAW",
+      "churn_prob_pct": 18.1,
+      "cate_pct": -10.84,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2144-BFDSO",
+      "churn_prob_pct": 38.6,
+      "cate_pct": 3.42,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "3694-GLTJM",
+      "churn_prob_pct": 42.5,
+      "cate_pct": 11.27,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0971-QIFJK",
+      "churn_prob_pct": 23.2,
+      "cate_pct": -3.86,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1338-CECEE",
+      "churn_prob_pct": 18.2,
+      "cate_pct": 0.36,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "8166-ZZTFS",
+      "churn_prob_pct": 22.3,
+      "cate_pct": -8.25,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7209-JCUDS",
+      "churn_prob_pct": 40.0,
+      "cate_pct": -3.78,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "2987-BJXIK",
+      "churn_prob_pct": 23.0,
+      "cate_pct": -2.28,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1875-QIVME",
+      "churn_prob_pct": 50.8,
+      "cate_pct": 7.21,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8218-FFJDS",
+      "churn_prob_pct": 25.6,
+      "cate_pct": 0.75,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1475-VWVDO",
+      "churn_prob_pct": 35.8,
+      "cate_pct": 8.68,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8277-RVRSV",
+      "churn_prob_pct": 26.6,
+      "cate_pct": 4.11,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "9365-CSLBQ",
+      "churn_prob_pct": 18.9,
+      "cate_pct": -12.18,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6878-GGDWG",
+      "churn_prob_pct": 34.6,
+      "cate_pct": 8.03,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "2265-CYWIV",
+      "churn_prob_pct": 57.9,
+      "cate_pct": 14.18,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2789-CZANW",
+      "churn_prob_pct": 23.3,
+      "cate_pct": 0.57,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0601-WZHJF",
+      "churn_prob_pct": 46.1,
+      "cate_pct": 14.32,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6860-YRJZP",
+      "churn_prob_pct": 46.3,
+      "cate_pct": 16.25,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5641-DMBFJ",
+      "churn_prob_pct": 25.2,
+      "cate_pct": -4.63,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4132-KALRO",
+      "churn_prob_pct": 56.2,
+      "cate_pct": 12.68,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5126-RCXYW",
+      "churn_prob_pct": 18.4,
+      "cate_pct": -10.63,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2856-HYAPG",
+      "churn_prob_pct": 43.6,
+      "cate_pct": 23.95,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2955-PSXOE",
+      "churn_prob_pct": 41.1,
+      "cate_pct": 8.74,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5747-PMBSQ",
+      "churn_prob_pct": 32.9,
+      "cate_pct": -3.69,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6341-JVQGF",
+      "churn_prob_pct": 22.3,
+      "cate_pct": -7.16,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4396-KLSEH",
+      "churn_prob_pct": 37.5,
+      "cate_pct": 4.46,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "5854-KSRBJ",
+      "churn_prob_pct": 18.8,
+      "cate_pct": -7.44,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2694-CIUMO",
+      "churn_prob_pct": 50.2,
+      "cate_pct": 24.57,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5788-YPOEG",
+      "churn_prob_pct": 19.1,
+      "cate_pct": -6.91,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1555-HAPSU",
+      "churn_prob_pct": 21.9,
+      "cate_pct": -3.24,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "8800-JOOCF",
+      "churn_prob_pct": 48.7,
+      "cate_pct": 21.18,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1985-MBRYP",
+      "churn_prob_pct": 22.6,
+      "cate_pct": -9.86,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "0396-YCHWO",
+      "churn_prob_pct": 47.1,
+      "cate_pct": 14.79,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9659-QEQSY",
+      "churn_prob_pct": 41.2,
+      "cate_pct": 2.36,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "6215-NQCPY",
+      "churn_prob_pct": 53.1,
+      "cate_pct": 10.5,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1867-BDVFH",
+      "churn_prob_pct": 44.1,
+      "cate_pct": 23.34,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7180-PISOG",
+      "churn_prob_pct": 45.9,
+      "cate_pct": 24.48,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9305-CDSKC",
+      "churn_prob_pct": 51.7,
+      "cate_pct": 7.86,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5736-YEJAX",
+      "churn_prob_pct": 16.3,
+      "cate_pct": -7.55,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7874-ECPQJ",
+      "churn_prob_pct": 37.3,
+      "cate_pct": 5.65,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6627-CFOSN",
+      "churn_prob_pct": 40.4,
+      "cate_pct": 8.36,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3898-BSJYF",
+      "churn_prob_pct": 29.2,
+      "cate_pct": -0.1,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1169-WCVAK",
+      "churn_prob_pct": 45.5,
+      "cate_pct": 21.65,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1428-GTBJJ",
+      "churn_prob_pct": 39.2,
+      "cate_pct": 16.71,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1550-LOAHA",
+      "churn_prob_pct": 40.5,
+      "cate_pct": 17.71,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1661-CZBAU",
+      "churn_prob_pct": 27.3,
+      "cate_pct": -1.66,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2791-SFVEW",
+      "churn_prob_pct": 37.4,
+      "cate_pct": 8.49,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2982-IHMFT",
+      "churn_prob_pct": 52.7,
+      "cate_pct": 23.75,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0945-TSONX",
+      "churn_prob_pct": 28.3,
+      "cate_pct": 2.97,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "8050-XGRVL",
+      "churn_prob_pct": 16.3,
+      "cate_pct": 3.48,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "8313-KTIHG",
+      "churn_prob_pct": 37.2,
+      "cate_pct": 10.47,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7677-SJJJK",
+      "churn_prob_pct": 21.0,
+      "cate_pct": -0.81,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1334-PDUKM",
+      "churn_prob_pct": 20.9,
+      "cate_pct": 8.89,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "2845-HSJCY",
+      "churn_prob_pct": 47.0,
+      "cate_pct": 14.9,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1866-DIOQZ",
+      "churn_prob_pct": 20.7,
+      "cate_pct": -9.73,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1439-LCGVL",
+      "churn_prob_pct": 24.4,
+      "cate_pct": 2.38,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0052-YNYOT",
+      "churn_prob_pct": 19.2,
+      "cate_pct": -7.39,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4489-SNOJF",
+      "churn_prob_pct": 34.1,
+      "cate_pct": 11.58,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "6388-TABGU",
+      "churn_prob_pct": 15.2,
+      "cate_pct": 1.11,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "2550-AEVRU",
+      "churn_prob_pct": 18.9,
+      "cate_pct": 8.09,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4989-LIXVT",
+      "churn_prob_pct": 32.1,
+      "cate_pct": -1.54,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6175-IRFIT",
+      "churn_prob_pct": 44.2,
+      "cate_pct": 13.17,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9095-HFAFX",
+      "churn_prob_pct": 47.0,
+      "cate_pct": 19.98,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2279-AXJJK",
+      "churn_prob_pct": 40.8,
+      "cate_pct": 14.81,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5590-YRFJT",
+      "churn_prob_pct": 47.4,
+      "cate_pct": 27.54,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2202-OUTMO",
+      "churn_prob_pct": 43.3,
+      "cate_pct": 23.4,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5144-PQCDZ",
+      "churn_prob_pct": 38.4,
+      "cate_pct": 4.94,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "8714-CTZJW",
+      "churn_prob_pct": 46.3,
+      "cate_pct": 9.03,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3500-NSDOA",
+      "churn_prob_pct": 19.3,
+      "cate_pct": 1.41,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1209-VFFOC",
+      "churn_prob_pct": 18.2,
+      "cate_pct": -12.8,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "3744-ZBHON",
+      "churn_prob_pct": 38.7,
+      "cate_pct": 11.84,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3590-TCXTB",
+      "churn_prob_pct": 36.1,
+      "cate_pct": 6.92,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7369-TRPFD",
+      "churn_prob_pct": 22.3,
+      "cate_pct": -5.15,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5597-GLBUC",
+      "churn_prob_pct": 41.3,
+      "cate_pct": 10.24,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4299-SIMNS",
+      "churn_prob_pct": 48.7,
+      "cate_pct": 22.85,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6907-FLBER",
+      "churn_prob_pct": 43.2,
+      "cate_pct": 25.37,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1763-WQFUK",
+      "churn_prob_pct": 37.7,
+      "cate_pct": 15.44,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9714-EDSUC",
+      "churn_prob_pct": 44.8,
+      "cate_pct": 6.09,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3230-WYKIR",
+      "churn_prob_pct": 28.2,
+      "cate_pct": -9.83,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "3213-VVOLG",
+      "churn_prob_pct": 25.2,
+      "cate_pct": 4.63,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "8357-EQXFO",
+      "churn_prob_pct": 44.4,
+      "cate_pct": 2.54,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "3536-IQCTX",
+      "churn_prob_pct": 43.2,
+      "cate_pct": 13.61,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4194-WHFCB",
+      "churn_prob_pct": 37.9,
+      "cate_pct": 14.08,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9282-IZGQK",
+      "churn_prob_pct": 57.6,
+      "cate_pct": 23.53,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4803-AXVYP",
+      "churn_prob_pct": 46.8,
+      "cate_pct": 3.48,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "0306-JAELE",
+      "churn_prob_pct": 43.6,
+      "cate_pct": 0.32,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "9079-YEXQJ",
+      "churn_prob_pct": 35.3,
+      "cate_pct": 4.28,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "3235-ETOOB",
+      "churn_prob_pct": 42.3,
+      "cate_pct": 20.63,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9050-QLROH",
+      "churn_prob_pct": 45.9,
+      "cate_pct": 7.7,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1548-FEHVL",
+      "churn_prob_pct": 41.8,
+      "cate_pct": 14.04,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3195-TQDZX",
+      "churn_prob_pct": 37.5,
+      "cate_pct": 4.74,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "9152-AMKAK",
+      "churn_prob_pct": 24.9,
+      "cate_pct": -16.81,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "0330-BGYZE",
+      "churn_prob_pct": 21.8,
+      "cate_pct": -4.3,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2632-IVXVF",
+      "churn_prob_pct": 20.6,
+      "cate_pct": -3.6,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "0780-XNZFN",
+      "churn_prob_pct": 16.9,
+      "cate_pct": -14.16,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2476-YGEFM",
+      "churn_prob_pct": 48.8,
+      "cate_pct": 27.53,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6005-OBZPH",
+      "churn_prob_pct": 46.6,
+      "cate_pct": 16.26,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8168-UQWWF",
+      "churn_prob_pct": 51.1,
+      "cate_pct": 4.77,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "9308-ANMVE",
+      "churn_prob_pct": 29.4,
+      "cate_pct": 11.06,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "3961-SXAXY",
+      "churn_prob_pct": 39.3,
+      "cate_pct": 17.67,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7815-PDTHL",
+      "churn_prob_pct": 21.5,
+      "cate_pct": -10.77,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7328-ZJAJO",
+      "churn_prob_pct": 18.3,
+      "cate_pct": -5.01,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7173-TETGO",
+      "churn_prob_pct": 23.7,
+      "cate_pct": 6.49,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0661-WCQNQ",
+      "churn_prob_pct": 23.8,
+      "cate_pct": 6.99,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "3685-YLCMQ",
+      "churn_prob_pct": 22.7,
+      "cate_pct": -12.06,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9342-VNIMQ",
+      "churn_prob_pct": 39.9,
+      "cate_pct": 18.59,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1069-XAIEM",
+      "churn_prob_pct": 56.0,
+      "cate_pct": 16.23,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5940-AHUHD",
+      "churn_prob_pct": 40.1,
+      "cate_pct": 19.03,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0923-PNFUB",
+      "churn_prob_pct": 43.0,
+      "cate_pct": 19.63,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2890-WFBHU",
+      "churn_prob_pct": 23.3,
+      "cate_pct": -0.07,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1174-FGIFN",
+      "churn_prob_pct": 32.1,
+      "cate_pct": 7.51,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1241-FPMOF",
+      "churn_prob_pct": 18.3,
+      "cate_pct": -11.35,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "8799-OXZMD",
+      "churn_prob_pct": 41.6,
+      "cate_pct": 14.64,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3926-YZVVX",
+      "churn_prob_pct": 20.4,
+      "cate_pct": 4.65,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4815-TUMEQ",
+      "churn_prob_pct": 28.1,
+      "cate_pct": 0.08,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4992-LTJNE",
+      "churn_prob_pct": 18.6,
+      "cate_pct": 4.7,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4174-LPGTI",
+      "churn_prob_pct": 21.5,
+      "cate_pct": 1.53,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0733-VUNUW",
+      "churn_prob_pct": 43.4,
+      "cate_pct": 20.29,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5716-EZXZN",
+      "churn_prob_pct": 23.9,
+      "cate_pct": 6.06,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4163-HFTUK",
+      "churn_prob_pct": 18.5,
+      "cate_pct": -9.89,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5939-SXWHM",
+      "churn_prob_pct": 19.7,
+      "cate_pct": -6.62,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5461-QKNTN",
+      "churn_prob_pct": 36.9,
+      "cate_pct": 8.5,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7472-EQOAV",
+      "churn_prob_pct": 12.6,
+      "cate_pct": -6.05,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7647-GYYKX",
+      "churn_prob_pct": 19.1,
+      "cate_pct": -8.48,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9629-NHXFW",
+      "churn_prob_pct": 39.5,
+      "cate_pct": 13.15,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3217-FZDMN",
+      "churn_prob_pct": 44.2,
+      "cate_pct": -4.41,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "7964-YESJC",
+      "churn_prob_pct": 39.7,
+      "cate_pct": 23.52,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1360-JYXKQ",
+      "churn_prob_pct": 20.3,
+      "cate_pct": -13.43,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5850-BDWCY",
+      "churn_prob_pct": 39.3,
+      "cate_pct": 11.79,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5712-PTIWW",
+      "churn_prob_pct": 34.4,
+      "cate_pct": 4.19,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "6047-SUHPR",
+      "churn_prob_pct": 15.0,
+      "cate_pct": 1.49,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "8879-XUAHX",
+      "churn_prob_pct": 19.8,
+      "cate_pct": -7.16,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "0378-CJKPV",
+      "churn_prob_pct": 22.7,
+      "cate_pct": -2.3,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5181-OABFK",
+      "churn_prob_pct": 16.9,
+      "cate_pct": 2.56,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4013-TLDHQ",
+      "churn_prob_pct": 33.1,
+      "cate_pct": 7.68,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "3205-MXZRA",
+      "churn_prob_pct": 21.3,
+      "cate_pct": 0.9,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5906-BFOZT",
+      "churn_prob_pct": 38.9,
+      "cate_pct": 5.53,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4425-OWHWB",
+      "churn_prob_pct": 27.2,
+      "cate_pct": -1.16,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "0927-LCSMG",
+      "churn_prob_pct": 34.2,
+      "cate_pct": 10.2,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "9253-VIFJQ",
+      "churn_prob_pct": 18.6,
+      "cate_pct": 5.4,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5989-OMNJE",
+      "churn_prob_pct": 27.7,
+      "cate_pct": -2.73,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "8149-AIQCG",
+      "churn_prob_pct": 44.0,
+      "cate_pct": 20.24,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0310-MVLET",
+      "churn_prob_pct": 41.7,
+      "cate_pct": 16.78,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4198-VFOEA",
+      "churn_prob_pct": 34.4,
+      "cate_pct": 10.29,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "9555-SAHUZ",
+      "churn_prob_pct": 32.2,
+      "cate_pct": 19.53,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4091-TVOCN",
+      "churn_prob_pct": 24.8,
+      "cate_pct": -9.5,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7493-GVFIO",
+      "churn_prob_pct": 17.9,
+      "cate_pct": -11.29,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1728-CXQBE",
+      "churn_prob_pct": 33.4,
+      "cate_pct": 2.65,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "2525-GVKQU",
+      "churn_prob_pct": 20.0,
+      "cate_pct": -7.96,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9600-UDOPK",
+      "churn_prob_pct": 50.2,
+      "cate_pct": 15.86,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9696-RMYBA",
+      "churn_prob_pct": 42.9,
+      "cate_pct": 13.46,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7919-ZODZZ",
+      "churn_prob_pct": 24.7,
+      "cate_pct": 3.1,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "7924-GJZFI",
+      "churn_prob_pct": 40.1,
+      "cate_pct": 18.59,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0578-SKVMF",
+      "churn_prob_pct": 39.6,
+      "cate_pct": 18.1,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6131-FOYAS",
+      "churn_prob_pct": 37.1,
+      "cate_pct": 12.52,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3396-DKDEL",
+      "churn_prob_pct": 21.4,
+      "cate_pct": -4.14,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9279-CJEOJ",
+      "churn_prob_pct": 52.0,
+      "cate_pct": 6.98,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1222-KJNZD",
+      "churn_prob_pct": 29.1,
+      "cate_pct": -2.57,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1599-EAHXY",
+      "churn_prob_pct": 20.8,
+      "cate_pct": -4.52,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "3717-OEAUQ",
+      "churn_prob_pct": 39.9,
+      "cate_pct": 18.9,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8469-SNFFH",
+      "churn_prob_pct": 16.2,
+      "cate_pct": -2.47,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2533-QVMSK",
+      "churn_prob_pct": 22.3,
+      "cate_pct": 2.76,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4236-XPXAV",
+      "churn_prob_pct": 44.8,
+      "cate_pct": 9.32,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8080-DDEMJ",
+      "churn_prob_pct": 35.4,
+      "cate_pct": 14.5,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5014-WUQMG",
+      "churn_prob_pct": 18.6,
+      "cate_pct": -5.05,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6723-WSNTY",
+      "churn_prob_pct": 23.7,
+      "cate_pct": -7.94,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1810-BOHSY",
+      "churn_prob_pct": 30.8,
+      "cate_pct": 8.79,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "6302-JGYRJ",
+      "churn_prob_pct": 27.1,
+      "cate_pct": -4.13,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "8200-LGKSR",
+      "churn_prob_pct": 19.0,
+      "cate_pct": -7.89,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7463-IFMQU",
+      "churn_prob_pct": 18.1,
+      "cate_pct": -7.92,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9776-CLUJA",
+      "churn_prob_pct": 44.4,
+      "cate_pct": 21.44,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4973-RLZVI",
+      "churn_prob_pct": 19.9,
+      "cate_pct": -1.1,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4829-ZLJTK",
+      "churn_prob_pct": 22.9,
+      "cate_pct": -5.16,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1845-ZLLIG",
+      "churn_prob_pct": 39.4,
+      "cate_pct": 20.04,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2790-XUYMV",
+      "churn_prob_pct": 22.0,
+      "cate_pct": 5.86,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "2194-IIQOF",
+      "churn_prob_pct": 21.4,
+      "cate_pct": -1.93,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1074-WVEVG",
+      "churn_prob_pct": 20.7,
+      "cate_pct": -2.14,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7576-JMYWV",
+      "churn_prob_pct": 41.6,
+      "cate_pct": 6.1,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6345-ULYRW",
+      "churn_prob_pct": 27.8,
+      "cate_pct": 3.54,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5118-MUEYH",
+      "churn_prob_pct": 46.3,
+      "cate_pct": 16.87,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6857-TKDJV",
+      "churn_prob_pct": 18.3,
+      "cate_pct": -9.63,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1106-HRLKZ",
+      "churn_prob_pct": 17.4,
+      "cate_pct": -6.99,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1480-IVEVR",
+      "churn_prob_pct": 22.9,
+      "cate_pct": -1.4,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "0314-TKOSI",
+      "churn_prob_pct": 41.3,
+      "cate_pct": 24.85,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3707-LRWZD",
+      "churn_prob_pct": 31.4,
+      "cate_pct": 11.91,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5889-JTMUL",
+      "churn_prob_pct": 36.1,
+      "cate_pct": 10.7,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5666-CYCYZ",
+      "churn_prob_pct": 50.6,
+      "cate_pct": 16.94,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3658-KIBGF",
+      "churn_prob_pct": 43.9,
+      "cate_pct": 24.96,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1245-HARPS",
+      "churn_prob_pct": 24.7,
+      "cate_pct": 2.92,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1640-PLFMP",
+      "churn_prob_pct": 45.8,
+      "cate_pct": 23.68,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8878-HMWBV",
+      "churn_prob_pct": 34.4,
+      "cate_pct": 11.28,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1231-YNDEK",
+      "churn_prob_pct": 18.7,
+      "cate_pct": -17.31,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2608-BHKFN",
+      "churn_prob_pct": 46.7,
+      "cate_pct": 24.36,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0504-HHAPI",
+      "churn_prob_pct": 44.4,
+      "cate_pct": 7.57,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8224-IVVPA",
+      "churn_prob_pct": 39.8,
+      "cate_pct": 22.07,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4163-KIUHY",
+      "churn_prob_pct": 39.7,
+      "cate_pct": 3.96,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "2235-DWLJU",
+      "churn_prob_pct": 53.0,
+      "cate_pct": 7.98,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9360-AHGNL",
+      "churn_prob_pct": 28.9,
+      "cate_pct": -9.6,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5923-GXUOC",
+      "churn_prob_pct": 40.5,
+      "cate_pct": -4.37,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "3199-NPKCN",
+      "churn_prob_pct": 24.8,
+      "cate_pct": -2.3,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4223-WOZCM",
+      "churn_prob_pct": 31.4,
+      "cate_pct": 6.9,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "9692-TUSXH",
+      "churn_prob_pct": 48.8,
+      "cate_pct": 11.4,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3566-CAAYU",
+      "churn_prob_pct": 18.5,
+      "cate_pct": -6.78,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4807-IZYOZ",
+      "churn_prob_pct": 19.8,
+      "cate_pct": -8.75,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5930-GBIWP",
+      "churn_prob_pct": 20.1,
+      "cate_pct": -8.06,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2483-XSSMZ",
+      "churn_prob_pct": 26.2,
+      "cate_pct": 9.22,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4059-IIEBK",
+      "churn_prob_pct": 51.0,
+      "cate_pct": 26.54,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9546-CQJSU",
+      "churn_prob_pct": 48.0,
+      "cate_pct": 15.78,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4759-TRPLW",
+      "churn_prob_pct": 39.2,
+      "cate_pct": 18.42,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2626-VEEWG",
+      "churn_prob_pct": 16.9,
+      "cate_pct": -12.5,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2096-XOTMO",
+      "churn_prob_pct": 35.0,
+      "cate_pct": 11.09,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0562-FGDCR",
+      "churn_prob_pct": 19.9,
+      "cate_pct": 5.62,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0106-UGRDO",
+      "churn_prob_pct": 22.9,
+      "cate_pct": -2.91,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5176-OLSKT",
+      "churn_prob_pct": 19.3,
+      "cate_pct": 5.82,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5351-QESIO",
+      "churn_prob_pct": 41.1,
+      "cate_pct": 20.13,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9728-FTTVZ",
+      "churn_prob_pct": 46.1,
+      "cate_pct": 23.66,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6741-QRLUP",
+      "churn_prob_pct": 24.0,
+      "cate_pct": -3.44,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5480-XTFFL",
+      "churn_prob_pct": 20.3,
+      "cate_pct": -1.2,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9108-EQPNQ",
+      "churn_prob_pct": 28.2,
+      "cate_pct": 6.22,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0880-FVFWF",
+      "churn_prob_pct": 38.3,
+      "cate_pct": 18.46,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2014-MKGMH",
+      "churn_prob_pct": 29.5,
+      "cate_pct": -2.49,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7526-IVLYU",
+      "churn_prob_pct": 38.6,
+      "cate_pct": 5.17,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3806-DXQOM",
+      "churn_prob_pct": 50.4,
+      "cate_pct": 26.87,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8979-CAMGB",
+      "churn_prob_pct": 19.6,
+      "cate_pct": -17.14,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2320-JRSDE",
+      "churn_prob_pct": 38.4,
+      "cate_pct": 12.63,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5233-AOZUF",
+      "churn_prob_pct": 48.0,
+      "cate_pct": 29.61,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3457-PQBYH",
+      "churn_prob_pct": 18.3,
+      "cate_pct": -4.84,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6576-FBXOJ",
+      "churn_prob_pct": 25.6,
+      "cate_pct": -9.64,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "8896-BQTTI",
+      "churn_prob_pct": 45.9,
+      "cate_pct": 10.91,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3797-VTIDR",
+      "churn_prob_pct": 46.6,
+      "cate_pct": 25.37,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6311-UEUME",
+      "churn_prob_pct": 41.6,
+      "cate_pct": 16.72,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6956-SMUCM",
+      "churn_prob_pct": 48.5,
+      "cate_pct": 2.71,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "7120-RFMVS",
+      "churn_prob_pct": 47.5,
+      "cate_pct": 19.78,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8468-EHYJA",
+      "churn_prob_pct": 48.5,
+      "cate_pct": 19.36,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4785-NKHCX",
+      "churn_prob_pct": 32.8,
+      "cate_pct": -3.63,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "3648-GZPHF",
+      "churn_prob_pct": 20.1,
+      "cate_pct": -2.58,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "8571-ZCMCX",
+      "churn_prob_pct": 26.3,
+      "cate_pct": -7.13,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2378-HTWFW",
+      "churn_prob_pct": 44.9,
+      "cate_pct": 10.12,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4827-LTQRJ",
+      "churn_prob_pct": 25.6,
+      "cate_pct": -2.19,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "3413-BMNZE",
+      "churn_prob_pct": 34.9,
+      "cate_pct": 12.51,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0475-RIJEP",
+      "churn_prob_pct": 40.7,
+      "cate_pct": 19.09,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9367-WXLCH",
+      "churn_prob_pct": 49.2,
+      "cate_pct": 15.49,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5726-CVNYA",
+      "churn_prob_pct": 24.9,
+      "cate_pct": 0.69,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "2207-QPJED",
+      "churn_prob_pct": 28.7,
+      "cate_pct": 2.29,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1212-GLHMD",
+      "churn_prob_pct": 48.1,
+      "cate_pct": 11.73,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9661-MHUMO",
+      "churn_prob_pct": 34.0,
+      "cate_pct": 11.26,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "6641-XRPSU",
+      "churn_prob_pct": 41.1,
+      "cate_pct": 20.81,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6128-AQBMT",
+      "churn_prob_pct": 36.9,
+      "cate_pct": -7.54,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "5995-SNNEW",
+      "churn_prob_pct": 42.2,
+      "cate_pct": -1.85,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "1926-QUZNN",
+      "churn_prob_pct": 24.5,
+      "cate_pct": -5.58,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6231-WFGFH",
+      "churn_prob_pct": 35.0,
+      "cate_pct": 6.89,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4712-UYOOI",
+      "churn_prob_pct": 33.3,
+      "cate_pct": 9.99,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "8155-IBNHG",
+      "churn_prob_pct": 50.2,
+      "cate_pct": 31.29,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3870-MQAMG",
+      "churn_prob_pct": 23.4,
+      "cate_pct": -0.75,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1488-PBLJN",
+      "churn_prob_pct": 19.6,
+      "cate_pct": -6.42,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5222-JCXZT",
+      "churn_prob_pct": 36.1,
+      "cate_pct": 6.21,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9845-PEEKO",
+      "churn_prob_pct": 26.9,
+      "cate_pct": 6.39,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "2351-RRBUE",
+      "churn_prob_pct": 23.5,
+      "cate_pct": 3.54,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0434-CSFON",
+      "churn_prob_pct": 43.3,
+      "cate_pct": 11.48,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1729-VLAZJ",
+      "churn_prob_pct": 28.0,
+      "cate_pct": 8.99,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "3744-ZRRDZ",
+      "churn_prob_pct": 43.4,
+      "cate_pct": 21.79,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6927-WTFIV",
+      "churn_prob_pct": 35.3,
+      "cate_pct": 11.57,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8624-GIOUT",
+      "churn_prob_pct": 44.0,
+      "cate_pct": 25.4,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9094-AZPHK",
+      "churn_prob_pct": 54.5,
+      "cate_pct": 17.4,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1357-MVDOZ",
+      "churn_prob_pct": 30.3,
+      "cate_pct": 5.32,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "3621-CHYVB",
+      "churn_prob_pct": 38.4,
+      "cate_pct": 0.57,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "8413-YNHNV",
+      "churn_prob_pct": 18.5,
+      "cate_pct": -10.16,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "3778-FOAQW",
+      "churn_prob_pct": 24.4,
+      "cate_pct": 2.83,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5197-PYEPU",
+      "churn_prob_pct": 30.3,
+      "cate_pct": 12.4,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0486-LGCCH",
+      "churn_prob_pct": 19.9,
+      "cate_pct": -3.02,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6100-QQHEB",
+      "churn_prob_pct": 48.6,
+      "cate_pct": 12.43,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5281-BUZGT",
+      "churn_prob_pct": 42.6,
+      "cate_pct": 9.19,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3174-RKMOW",
+      "churn_prob_pct": 35.2,
+      "cate_pct": -1.51,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "3567-PQTSO",
+      "churn_prob_pct": 22.0,
+      "cate_pct": -4.86,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9272-LSVYH",
+      "churn_prob_pct": 38.6,
+      "cate_pct": 18.03,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7721-JXEAW",
+      "churn_prob_pct": 39.3,
+      "cate_pct": 8.66,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3780-DDGSE",
+      "churn_prob_pct": 30.3,
+      "cate_pct": -2.98,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7010-BRBUU",
+      "churn_prob_pct": 19.1,
+      "cate_pct": -7.82,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1841-YSJGV",
+      "churn_prob_pct": 25.0,
+      "cate_pct": -1.03,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4884-TVUQF",
+      "churn_prob_pct": 23.2,
+      "cate_pct": -8.43,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7993-PYKOF",
+      "churn_prob_pct": 39.6,
+      "cate_pct": 20.92,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6408-OTUBZ",
+      "churn_prob_pct": 21.4,
+      "cate_pct": -2.84,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7750-EYXWZ",
+      "churn_prob_pct": 28.2,
+      "cate_pct": -7.62,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9281-CEDRU",
+      "churn_prob_pct": 16.7,
+      "cate_pct": 1.63,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "3768-VHXQO",
+      "churn_prob_pct": 21.8,
+      "cate_pct": -5.56,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6047-YHPVI",
+      "churn_prob_pct": 41.3,
+      "cate_pct": 17.4,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1469-LBJQJ",
+      "churn_prob_pct": 38.3,
+      "cate_pct": 11.23,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1074-AMIOH",
+      "churn_prob_pct": 27.5,
+      "cate_pct": -1.68,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "8148-WOCMK",
+      "churn_prob_pct": 20.5,
+      "cate_pct": -2.37,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4012-ZTHBR",
+      "churn_prob_pct": 36.9,
+      "cate_pct": 22.03,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6891-JPYFF",
+      "churn_prob_pct": 46.7,
+      "cate_pct": 18.86,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0702-PGIBZ",
+      "churn_prob_pct": 48.8,
+      "cate_pct": 9.03,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0374-AACSZ",
+      "churn_prob_pct": 42.2,
+      "cate_pct": 25.24,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9278-VZKCD",
+      "churn_prob_pct": 41.2,
+      "cate_pct": 4.49,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "2812-ENYMO",
+      "churn_prob_pct": 30.9,
+      "cate_pct": -6.88,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "8066-POXGX",
+      "churn_prob_pct": 52.5,
+      "cate_pct": 19.93,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7239-HZZCX",
+      "churn_prob_pct": 36.3,
+      "cate_pct": 6.86,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4114-QMKVN",
+      "churn_prob_pct": 26.3,
+      "cate_pct": 8.63,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "3896-ZVNET",
+      "churn_prob_pct": 26.6,
+      "cate_pct": 3.58,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "4871-JTKJF",
+      "churn_prob_pct": 44.3,
+      "cate_pct": 17.51,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4102-HLENU",
+      "churn_prob_pct": 20.5,
+      "cate_pct": 7.37,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "2478-EEWWM",
+      "churn_prob_pct": 41.9,
+      "cate_pct": 5.89,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4692-NNQRU",
+      "churn_prob_pct": 21.0,
+      "cate_pct": 3.97,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0334-ZFJSR",
+      "churn_prob_pct": 27.0,
+      "cate_pct": 12.53,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5820-PTRYM",
+      "churn_prob_pct": 22.0,
+      "cate_pct": 1.64,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0519-XUZJU",
+      "churn_prob_pct": 44.0,
+      "cate_pct": 24.59,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0325-XBFAC",
+      "churn_prob_pct": 40.5,
+      "cate_pct": -4.05,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "0866-QLSIR",
+      "churn_prob_pct": 30.2,
+      "cate_pct": 11.58,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5186-SAMNZ",
+      "churn_prob_pct": 39.9,
+      "cate_pct": 9.16,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7123-WQUHX",
+      "churn_prob_pct": 20.7,
+      "cate_pct": -6.19,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6549-BTYPG",
+      "churn_prob_pct": 22.1,
+      "cate_pct": -8.12,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6614-YOLAC",
+      "churn_prob_pct": 23.4,
+      "cate_pct": -4.75,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1699-TLDLZ",
+      "churn_prob_pct": 22.1,
+      "cate_pct": 0.65,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "3327-YBAKM",
+      "churn_prob_pct": 26.2,
+      "cate_pct": -0.5,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0617-FHSGK",
+      "churn_prob_pct": 35.4,
+      "cate_pct": 17.11,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9637-EIHEQ",
+      "churn_prob_pct": 40.9,
+      "cate_pct": 20.66,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4693-VWVBO",
+      "churn_prob_pct": 38.9,
+      "cate_pct": 11.78,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8496-DMZUK",
+      "churn_prob_pct": 23.1,
+      "cate_pct": 2.12,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5232-NXPAY",
+      "churn_prob_pct": 19.6,
+      "cate_pct": -10.04,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2654-VBVPB",
+      "churn_prob_pct": 38.6,
+      "cate_pct": 9.9,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9602-WCXPI",
+      "churn_prob_pct": 19.2,
+      "cate_pct": -9.05,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2853-CWQFQ",
+      "churn_prob_pct": 39.2,
+      "cate_pct": 7.27,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7067-KSAZT",
+      "churn_prob_pct": 24.0,
+      "cate_pct": -3.71,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4800-CZMPC",
+      "churn_prob_pct": 33.0,
+      "cate_pct": 8.05,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1750-CSKKM",
+      "churn_prob_pct": 33.2,
+      "cate_pct": 12.55,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5404-GGUKR",
+      "churn_prob_pct": 37.5,
+      "cate_pct": 18.85,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3308-MHOOC",
+      "churn_prob_pct": 35.7,
+      "cate_pct": 3.07,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "1452-UZOSF",
+      "churn_prob_pct": 16.3,
+      "cate_pct": -3.57,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6050-FFXES",
+      "churn_prob_pct": 21.0,
+      "cate_pct": -4.84,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7547-EKNFS",
+      "churn_prob_pct": 35.1,
+      "cate_pct": 9.24,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3227-WLKLI",
+      "churn_prob_pct": 18.3,
+      "cate_pct": -5.36,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9069-LGEUL",
+      "churn_prob_pct": 41.0,
+      "cate_pct": 13.35,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5219-YIPTK",
+      "churn_prob_pct": 45.5,
+      "cate_pct": 12.15,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4433-JCGCG",
+      "churn_prob_pct": 37.8,
+      "cate_pct": -1.65,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "7516-GMHUV",
+      "churn_prob_pct": 26.1,
+      "cate_pct": -12.3,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1088-CNNKB",
+      "churn_prob_pct": 20.1,
+      "cate_pct": -1.34,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5480-HPRRX",
+      "churn_prob_pct": 45.3,
+      "cate_pct": 21.8,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7860-UXCRM",
+      "churn_prob_pct": 12.2,
+      "cate_pct": -5.44,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2157-MXBJS",
+      "churn_prob_pct": 31.3,
+      "cate_pct": -0.69,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "1254-IZEYF",
+      "churn_prob_pct": 49.4,
+      "cate_pct": 9.88,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7075-BNDVQ",
+      "churn_prob_pct": 44.0,
+      "cate_pct": 19.55,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0980-PVMRC",
+      "churn_prob_pct": 43.9,
+      "cate_pct": 13.05,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4877-EVATK",
+      "churn_prob_pct": 36.2,
+      "cate_pct": 6.88,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2582-FFFZR",
+      "churn_prob_pct": 46.1,
+      "cate_pct": 3.72,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "6258-PVZWJ",
+      "churn_prob_pct": 20.6,
+      "cate_pct": -7.53,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6103-QCKFX",
+      "churn_prob_pct": 29.2,
+      "cate_pct": 13.82,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "9584-EXCDZ",
+      "churn_prob_pct": 39.7,
+      "cate_pct": 20.05,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0541-FITGH",
+      "churn_prob_pct": 49.6,
+      "cate_pct": 24.86,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5546-BYZSM",
+      "churn_prob_pct": 33.6,
+      "cate_pct": 4.59,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "6877-LGWXO",
+      "churn_prob_pct": 39.3,
+      "cate_pct": 8.97,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4154-AQUGT",
+      "churn_prob_pct": 38.8,
+      "cate_pct": 0.5,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "8887-IPQNC",
+      "churn_prob_pct": 43.7,
+      "cate_pct": 27.79,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8450-JOVAH",
+      "churn_prob_pct": 42.4,
+      "cate_pct": 26.35,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1956-YIFGE",
+      "churn_prob_pct": 22.4,
+      "cate_pct": -9.25,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1853-UDXBW",
+      "churn_prob_pct": 38.6,
+      "cate_pct": 18.67,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3551-GAEGL",
+      "churn_prob_pct": 23.7,
+      "cate_pct": 5.62,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "8383-SGHJU",
+      "churn_prob_pct": 28.2,
+      "cate_pct": 11.61,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "7693-LCKZL",
+      "churn_prob_pct": 44.0,
+      "cate_pct": 23.79,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3565-UNOCC",
+      "churn_prob_pct": 45.3,
+      "cate_pct": 1.99,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "2219-MVUSO",
+      "churn_prob_pct": 39.2,
+      "cate_pct": 19.31,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7845-URHJN",
+      "churn_prob_pct": 37.7,
+      "cate_pct": 12.55,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5122-CYFXA",
+      "churn_prob_pct": 44.8,
+      "cate_pct": 10.07,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9391-YZEJW",
+      "churn_prob_pct": 31.7,
+      "cate_pct": 2.06,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "7077-XJMET",
+      "churn_prob_pct": 35.7,
+      "cate_pct": -2.25,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "6479-SZPLM",
+      "churn_prob_pct": 17.9,
+      "cate_pct": -6.15,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "7957-RYHQD",
+      "churn_prob_pct": 38.8,
+      "cate_pct": 14.61,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1907-YLNYW",
+      "churn_prob_pct": 38.3,
+      "cate_pct": 4.49,
+      "group": "Lost Causes"
+    },
+    {
+      "customer_id": "7311-MQJCH",
+      "churn_prob_pct": 25.8,
+      "cate_pct": 1.88,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "9060-HJJRW",
+      "churn_prob_pct": 27.7,
+      "cate_pct": -7.34,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "3071-VBYPO",
+      "churn_prob_pct": 37.0,
+      "cate_pct": 14.77,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0345-HKJVM",
+      "churn_prob_pct": 47.7,
+      "cate_pct": 13.63,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1013-QCWAM",
+      "churn_prob_pct": 41.9,
+      "cate_pct": 13.18,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "2400-XIWIO",
+      "churn_prob_pct": 20.4,
+      "cate_pct": -2.58,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "4135-FRWKJ",
+      "churn_prob_pct": 17.8,
+      "cate_pct": -2.84,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1996-DBMUS",
+      "churn_prob_pct": 35.1,
+      "cate_pct": 14.24,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7112-OPOTK",
+      "churn_prob_pct": 34.3,
+      "cate_pct": 14.61,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "8707-HOEDG",
+      "churn_prob_pct": 19.9,
+      "cate_pct": -5.08,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "9631-XEYKE",
+      "churn_prob_pct": 43.1,
+      "cate_pct": 23.45,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6300-BWMJX",
+      "churn_prob_pct": 33.0,
+      "cate_pct": 11.59,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5245-VDBUR",
+      "churn_prob_pct": 24.0,
+      "cate_pct": 5.76,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "2565-JSLRY",
+      "churn_prob_pct": 46.2,
+      "cate_pct": 10.79,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6474-FVJLC",
+      "churn_prob_pct": 53.1,
+      "cate_pct": 17.29,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9385-EHGDO",
+      "churn_prob_pct": 22.0,
+      "cate_pct": -3.39,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "0114-RSRRW",
+      "churn_prob_pct": 40.0,
+      "cate_pct": 11.19,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3594-KADLU",
+      "churn_prob_pct": 43.2,
+      "cate_pct": 21.34,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6115-ZTBFQ",
+      "churn_prob_pct": 20.2,
+      "cate_pct": -11.34,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1902-XBTFB",
+      "churn_prob_pct": 29.8,
+      "cate_pct": 1.0,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "0322-CHQRU",
+      "churn_prob_pct": 36.7,
+      "cate_pct": 19.63,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4195-PNGZS",
+      "churn_prob_pct": 18.1,
+      "cate_pct": -9.83,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "3460-TJBWI",
+      "churn_prob_pct": 23.7,
+      "cate_pct": -1.29,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "6685-XSHHU",
+      "churn_prob_pct": 16.1,
+      "cate_pct": -13.47,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "2656-TABEH",
+      "churn_prob_pct": 52.9,
+      "cate_pct": 16.3,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8165-ZJRNM",
+      "churn_prob_pct": 20.6,
+      "cate_pct": -6.07,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "0297-RBCSG",
+      "churn_prob_pct": 24.2,
+      "cate_pct": -3.7,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "1170-SASML",
+      "churn_prob_pct": 33.3,
+      "cate_pct": 15.76,
+      "group": "Sure Things"
+    },
+    {
+      "customer_id": "5049-MUBWG",
+      "churn_prob_pct": 23.8,
+      "cate_pct": -8.3,
+      "group": "Sleeping Dogs"
+    },
+    {
+      "customer_id": "5174-ITUMV",
+      "churn_prob_pct": 20.0,
+      "cate_pct": -4.7,
+      "group": "Sleeping Dogs"
+    }
+  ],
+  "top_persuadables_sample": [
+    {
+      "customer_id": "5570-PTWEH",
+      "contract": "Month-to-month",
+      "tenure": 3,
+      "monthly_charges": 75.15,
+      "est_cate_pct": 33.87,
+      "baseline_churn_prob_pct": 54.3,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5606-AMZBO",
+      "contract": "Month-to-month",
+      "tenure": 10,
+      "monthly_charges": 78.15,
+      "est_cate_pct": 33.09,
+      "baseline_churn_prob_pct": 55.0,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0096-BXERS",
+      "contract": "Month-to-month",
+      "tenure": 6,
+      "monthly_charges": 50.35,
+      "est_cate_pct": 33.04,
+      "baseline_churn_prob_pct": 47.2,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3519-ZKXGG",
+      "contract": "Month-to-month",
+      "tenure": 3,
+      "monthly_charges": 75.85,
+      "est_cate_pct": 32.84,
+      "baseline_churn_prob_pct": 52.7,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8364-TRMMK",
+      "contract": "Month-to-month",
+      "tenure": 3,
+      "monthly_charges": 50.65,
+      "est_cate_pct": 31.53,
+      "baseline_churn_prob_pct": 51.2,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8155-IBNHG",
+      "contract": "Month-to-month",
+      "tenure": 24,
+      "monthly_charges": 75.4,
+      "est_cate_pct": 31.29,
+      "baseline_churn_prob_pct": 50.2,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1024-GUALD",
+      "contract": "Month-to-month",
+      "tenure": 1,
+      "monthly_charges": 24.8,
+      "est_cate_pct": 31.02,
+      "baseline_churn_prob_pct": 50.2,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7129-ACFOG",
+      "contract": "Month-to-month",
+      "tenure": 5,
+      "monthly_charges": 53.8,
+      "est_cate_pct": 30.67,
+      "baseline_churn_prob_pct": 51.9,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7339-POGZN",
+      "contract": "Month-to-month",
+      "tenure": 4,
+      "monthly_charges": 50.7,
+      "est_cate_pct": 30.65,
+      "baseline_churn_prob_pct": 47.3,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4815-GBTCD",
+      "contract": "Month-to-month",
+      "tenure": 4,
+      "monthly_charges": 25.15,
+      "est_cate_pct": 30.46,
+      "baseline_churn_prob_pct": 49.6,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3173-NVMPX",
+      "contract": "Month-to-month",
+      "tenure": 9,
+      "monthly_charges": 55.3,
+      "est_cate_pct": 30.32,
+      "baseline_churn_prob_pct": 45.8,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9103-TCIHJ",
+      "contract": "Month-to-month",
+      "tenure": 15,
+      "monthly_charges": 55.7,
+      "est_cate_pct": 29.97,
+      "baseline_churn_prob_pct": 50.5,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7410-YTJIK",
+      "contract": "Month-to-month",
+      "tenure": 7,
+      "monthly_charges": 75.45,
+      "est_cate_pct": 29.82,
+      "baseline_churn_prob_pct": 50.3,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "7876-BEUTG",
+      "contract": "Month-to-month",
+      "tenure": 15,
+      "monthly_charges": 48.8,
+      "est_cate_pct": 29.69,
+      "baseline_churn_prob_pct": 49.7,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1602-IJQQE",
+      "contract": "Month-to-month",
+      "tenure": 4,
+      "monthly_charges": 75.35,
+      "est_cate_pct": 29.63,
+      "baseline_churn_prob_pct": 49.8,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5233-AOZUF",
+      "contract": "Month-to-month",
+      "tenure": 29,
+      "monthly_charges": 74.95,
+      "est_cate_pct": 29.61,
+      "baseline_churn_prob_pct": 48.0,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8873-GLDMH",
+      "contract": "Month-to-month",
+      "tenure": 6,
+      "monthly_charges": 73.85,
+      "est_cate_pct": 29.52,
+      "baseline_churn_prob_pct": 53.6,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6198-ZFIOJ",
+      "contract": "Month-to-month",
+      "tenure": 5,
+      "monthly_charges": 75.6,
+      "est_cate_pct": 29.5,
+      "baseline_churn_prob_pct": 49.6,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8128-YVJRG",
+      "contract": "Month-to-month",
+      "tenure": 7,
+      "monthly_charges": 79.65,
+      "est_cate_pct": 29.48,
+      "baseline_churn_prob_pct": 54.6,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1618-CFHME",
+      "contract": "Month-to-month",
+      "tenure": 2,
+      "monthly_charges": 75.9,
+      "est_cate_pct": 29.47,
+      "baseline_churn_prob_pct": 52.8,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9415-TPKRV",
+      "contract": "Month-to-month",
+      "tenure": 8,
+      "monthly_charges": 55.75,
+      "est_cate_pct": 29.22,
+      "baseline_churn_prob_pct": 42.2,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3334-CTHOL",
+      "contract": "Month-to-month",
+      "tenure": 1,
+      "monthly_charges": 49.95,
+      "est_cate_pct": 29.21,
+      "baseline_churn_prob_pct": 50.2,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "0793-TWELN",
+      "contract": "Month-to-month",
+      "tenure": 4,
+      "monthly_charges": 80.15,
+      "est_cate_pct": 29.13,
+      "baseline_churn_prob_pct": 54.1,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "4592-IWTJI",
+      "contract": "Month-to-month",
+      "tenure": 3,
+      "monthly_charges": 29.7,
+      "est_cate_pct": 28.98,
+      "baseline_churn_prob_pct": 46.5,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "6711-FLDFB",
+      "contract": "Month-to-month",
+      "tenure": 7,
+      "monthly_charges": 74.9,
+      "est_cate_pct": 28.92,
+      "baseline_churn_prob_pct": 52.1,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "5899-MQZZL",
+      "contract": "Month-to-month",
+      "tenure": 13,
+      "monthly_charges": 75.0,
+      "est_cate_pct": 28.89,
+      "baseline_churn_prob_pct": 51.9,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "3199-XGZCY",
+      "contract": "Month-to-month",
+      "tenure": 8,
+      "monthly_charges": 75.25,
+      "est_cate_pct": 28.76,
+      "baseline_churn_prob_pct": 51.8,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "1219-NNDDO",
+      "contract": "Month-to-month",
+      "tenure": 9,
+      "monthly_charges": 76.85,
+      "est_cate_pct": 28.7,
+      "baseline_churn_prob_pct": 51.1,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "8065-YKXKD",
+      "contract": "Month-to-month",
+      "tenure": 10,
+      "monthly_charges": 74.75,
+      "est_cate_pct": 28.63,
+      "baseline_churn_prob_pct": 51.5,
+      "group": "Persuadables"
+    },
+    {
+      "customer_id": "9895-VFOXH",
+      "contract": "Month-to-month",
+      "tenure": 1,
+      "monthly_charges": 24.4,
+      "est_cate_pct": 28.59,
+      "baseline_churn_prob_pct": 48.5,
+      "group": "Persuadables"
+    }
+  ]
+}

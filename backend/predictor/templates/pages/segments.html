@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="intro-strip">
+  <p class="intro-text">
+    <strong>K-Means</strong> groups customers with similar tenure and spending patterns so teams can understand distinct customer types.
+    The <strong>Churn</strong> label is never used during grouping — historical churn rates are checked afterward to describe each group honestly.
+  </p>
+</div>
+
+<!-- Summary KPIs -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Selected Clusters (k)</div>
+    <div class="kpi-value accent" id="segK">—</div>
+    <div class="kpi-foot">Balanced between separation and business usability</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Silhouette Score</div>
+    <div class="kpi-value gold" id="segSil">—</div>
+    <div class="kpi-foot">Measures how well groups are separated (higher is better)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Clustered Customers</div>
+    <div class="kpi-value" id="segCount">—</div>
+    <div class="kpi-foot" id="segDropped">— dropped (missing charges)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Target Leakage Check</div>
+    <div class="kpi-value success" style="font-size:20px;padding-top:4px;">Independent</div>
+    <div class="kpi-foot">Churn excluded from fit features</div>
+  </div>
+</div>
+
+<!-- Diagnostics Charts -->
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Elbow Method (Inertia by k)</h3>
+        <p class="panel-subtitle">Within-cluster sum of squares across k = 2 to 8</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartElbow"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Silhouette Score by k</h3>
+        <p class="panel-subtitle">Cluster cohesion and separation across k = 2 to 8</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartSilhouette"></canvas></div>
+  </div>
+</div>
+
+<!-- Scatter + Churn Rate -->
+<div class="grid-asymmetric">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Customer Cluster Map (Tenure vs Monthly Charges)</h3>
+        <p class="panel-subtitle">Representative stratified sample of clustered customer records</p>
+      </div>
+    </div>
+    <div class="chart-container tall"><canvas id="chartClusterScatter"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Historical Churn Rate by Segment</h3>
+        <p class="panel-subtitle">Actual past churn percentage computed after clustering (Churn is never an input to K-Means).</p>
+      </div>
+    </div>
+    <div class="chart-container tall"><canvas id="chartSegmentChurn"></canvas></div>
+  </div>
+</div>
+
+<!-- Segment Profile Cards -->
+<div class="grid-2" id="segmentCardsGrid" style="margin-bottom:20px;"></div>
+
+<!-- Segment Profile Table -->
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Cluster Characteristics Summary</h3>
+      <p class="panel-subtitle">Evidence-based descriptions derived directly from actual cluster centroids</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Segment</th>
+          <th class="num">Customers</th>
+          <th class="num">Share</th>
+          <th class="num">Avg Tenure</th>
+          <th class="num">Avg Monthly</th>
+          <th class="num">Avg Total</th>
+          <th class="num">Hist. Churn Rate</th>
+        </tr>
+      </thead>
+      <tbody id="segmentTableTbody">
+        <tr><td colspan="7" class="loading-state">Loading segments…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/segments.js' %}"></script>
+{% endblock %}

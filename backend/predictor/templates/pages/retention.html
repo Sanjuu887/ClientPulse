@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="callout callout-gold">
+  <div>
+    <strong>Human Review Disclaimer:</strong> Retention suggestions are transparent rule-based recommendations derived
+    from predicted churn risk and customer attributes. The IBM Telco dataset does <strong>not</strong> contain retention
+    campaign outcomes, so intervention success is not measured here.
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Critical Priority</div>
+    <div class="kpi-value danger" id="rCritical">—</div>
+    <div class="kpi-foot">High risk + high bill, short tenure, or ≥78%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">High-Risk Accounts</div>
+    <div class="kpi-value gold" id="rHigh">—</div>
+    <div class="kpi-foot">Flagged above high-risk cutoff</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Medium-Risk Accounts</div>
+    <div class="kpi-value warning" id="rMedium">—</div>
+    <div class="kpi-foot">Monitor &amp; proactive outreach</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Est. High-Risk Monthly Billing</div>
+    <div class="kpi-value accent" id="rCharges">—</div>
+    <div class="kpi-foot">Associated monthly charges (not guaranteed loss)</div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-group wide">
+    <label class="field-label" for="rSearch">Search Customer ID, Contract, or Payment</label>
+    <input type="text" id="rSearch" class="form-control" placeholder="Search customer…">
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="rRiskFilter">Risk Category</label>
+    <select id="rRiskFilter" class="form-control">
+      <option value="all">All Risk Tiers</option>
+      <option value="High" selected>High Risk</option>
+      <option value="Medium">Medium Risk</option>
+      <option value="Low">Low Risk</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label class="field-label" for="rPriorityFilter">Priority Level</label>
+    <select id="rPriorityFilter" class="form-control">
+      <option value="all">All Priorities</option>
+      <option value="Critical">Critical</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Standard">Standard</option>
+    </select>
+  </div>
+  <div class="filter-group compact">
+    <button type="button" id="rExportBtn" class="btn btn-secondary">Export CSV</button>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Prioritized Retention Action Queue</h3>
+      <p class="panel-subtitle" id="rCountLabel">Click any row to view all triggered risk factors and full suggested actions.</p>
+    </div>
+    <span class="badge badge-muted">Top 2 factors shown per row</span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Customer ID</th>
+          <th class="num">Pred. Prob</th>
+          <th>Risk</th>
+          <th>Priority</th>
+          <th>Contributing Factors</th>
+          <th>Suggested Retention Action</th>
+        </tr>
+      </thead>
+      <tbody id="retentionTbody">
+        <tr><td colspan="6" class="loading-state"><div class="spinner"></div>Loading recommendations…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    <span id="rRangeLabel">—</span>
+    <div class="pagination" id="rPagination"></div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- OPTIONAL EXPERIMENTAL: SIMULATED UPLIFT MODELING (T-LEARNER)            -->
+<!-- ======================================================================= -->
+<div class="section-divider-header">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <h2 style="margin:0;">Simulated Uplift Modeling (T-Learner)</h2>
+    <span class="badge badge-gold">Experimental • Simulated Data Only</span>
+  </div>
+  <p>Demonstrates the difference between predicting <em>who will churn</em> and estimating <em>who is most likely to stay because of an intervention</em> (CATE).</p>
+</div>
+
+<div class="callout callout-danger">
+  <div>
+    <strong>Simulation Disclaimer:</strong> The IBM Telco dataset contains <strong>no real randomized retention campaign treatment data</strong>.
+    Treatment assignment and heterogeneous effects below were synthetically generated (seed=42) strictly to demonstrate T-Learner uplift methodology.
+    <strong>Do not treat simulated CATE values as proven causal effectiveness.</strong>
+  </div>
+</div>
+
+<div class="kpi-grid" id="upliftGroupCards"></div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Action Quadrants (Baseline Risk vs Est. Uplift)</h3>
+        <p class="panel-subtitle">Held-out test sample (400 customers) colored by simulated uplift quadrant.</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartUpliftScatter"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Observed Retention Uplift by Predicted Decile</h3>
+        <p class="panel-subtitle" id="upliftMetricsSub">Out-of-sample simulated evaluation (2,113 held-out test rows).</p>
+      </div>
+    </div>
+    <div class="chart-container"><canvas id="chartUpliftDeciles"></canvas></div>
+  </div>
+</div>
+
+<details class="panel panel-pad" style="margin-bottom:20px;">
+  <summary style="cursor:pointer;font-weight:600;color:var(--text-primary);">View Documented Simulation Assumptions &amp; Diagnostics</summary>
+  <ul class="action-list" id="upliftAssumptionsList" style="margin-top:10px;"></ul>
+</details>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/retention.js' %}"></script>
+{% endblock %}
