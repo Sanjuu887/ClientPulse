@@ -6,7 +6,7 @@ It helps businesses identify customers who may leave, understand the factors beh
 
 The platform combines machine learning, explainable AI, customer segmentation and business impact analysis in one interactive web application.
 
-**[Live Demo](https://clientpulse-8ykf.onrender.com/)**  
+**Live Demo** :[https://clientpulse-8ykf.onrender.com/]
 **Dataset:** [IBM Telco Customer Churn Dataset – Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)  
 **Dataset Size:** 7,043 customer records | **Input Features:** 19 | **Selected Model:** XGBoost
 
